@@ -1,0 +1,28 @@
+{
+  "name": "@local/dsh-yeliang-sousou-v2",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "野良搜搜V2：独立 DSH 插件，保留 preset 与完整公开项目资料只读浏览工具",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./lib/index.js": "./lib/index.js",
+    "./liangshen/*": "./liangshen/*"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "package.json",
+    "README.md",
+    "LICENSE",
+    "lib",
+    "liangshen",
+    "assets"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "manifestVersion": 1
+  }
+}

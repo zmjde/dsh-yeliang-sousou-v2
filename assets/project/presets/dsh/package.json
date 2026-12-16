@@ -1,0 +1,12 @@
+{
+  "name": "@local/dsh-preset-yeliang-sousou",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "野良搜搜：以检索取证为先的 agent preset。",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

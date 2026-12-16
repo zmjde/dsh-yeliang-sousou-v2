@@ -1,0 +1,56 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Node
+node_modules/
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# Logs
+*.log
+logs/
+
+# Local / secret
+.env
+.env.*
+!.env.example
+*.local
+secrets/
+*.key
+*.pem
+
+# Temp
+tmp/
+temp/
+*.tmp
+*.bak
+*.bak-*
+*~
+
+# Local credentials and private notes (must remain outside Git)
+credentials/
+credentials.json
+devices.json
+*.credential
+*.credentials
+secrets.json
+.local-private/
+/LOCAL.md
+/CREDENTIALS.md
+/RULES.md
+/HANDOFF.md
+/SESSION-MEMORY.md

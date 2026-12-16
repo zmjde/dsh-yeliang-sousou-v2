@@ -1,0 +1,61 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Node
+node_modules/
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# Logs
+*.log
+logs/
+
+# Local / secret
+.env
+.env.*
+!.env.example
+*.local
+secrets/
+*.key
+*.pem
+
+# Temp
+tmp/
+temp/
+*.tmp
+*.bak
+*.bak-*
+*~
+# 凭证库（仅内网可达，绝不同步上传）
+# 真实位置在 %DSH_CONFIG%\credentials\，本仓库不含该目录。
+# 此规则是第二道防线：即使有人误把凭证放进仓库目录，也不会被提交。
+credentials/
+credentials.json
+devices.json
+*.credential
+*.credentials
+secrets.json
+
+# 本机私密内容：实际私密根目录应位于仓库外并由本机用户规则定位。
+# 兼容旧部署：仓库根的这些文件可能包含本机隐私，只排除普通未跟踪文件。
+# .gitignore 不是权限控制，不能保护已跟踪文件或抵挡 git add -f。
+/.local-private/
+/LOCAL.md
+/CREDENTIALS.md
+/RULES.md
+/HANDOFF.md
+/SESSION-MEMORY.md
