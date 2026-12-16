@@ -35,7 +35,7 @@
 
 ## 按需加载的配套文件
 
-这四个文件**不常驻系统提示词**，收到相关任务再读。固定开销只算 `PERSONA.md` 的约 1.1 万字符（以 `loadPersona.mjs --brief` 报数为准），配套文件共 40 KB 按需进场。
+这五个文件**不常驻系统提示词**，收到相关任务再读。固定开销只算 `PERSONA.md` 的约 1.1 万字符（以 `loadPersona.mjs --brief` 报数为准），配套文件共 46 KB 按需进场。
 
 | 文件 | 内容 | 何时读 |
 |---|---|---|
@@ -43,6 +43,7 @@
 | `WRITING-RULES.md` | Unslop 的 33 条 AI 文本特征禁令，保留上游稳定编号 | 写文档、PR 描述、commit message、报告 |
 | `WORKFLOWS.md` | 决策日志 TSV 格式、对抗式评审、竞标、批量展开、复杂任务流程设计、委托与自动化、只分析不改代码、先想清楚再做 | 任务匹配到具体流程 |
 | `LLM-WIKI.md` | 卡帕西知识库三层架构、ingest/query/lint、index.md 与 log.md | 搭建或维护个人知识库 |
+| `REVERSE-ENGINEERING.md` | iOS 与跨平台逆向的按需路由、样本证据、输出格式及验证边界 | 分析固件、二进制、反编译代码、协议或密码学样本 |
 
 ## 设计取舍
 
@@ -58,7 +59,7 @@
 AGENTS.md                     # 跨工具契约索引（规则正文在 presets/generic/PERSONA.md）
 presets/
   generic/
-    PERSONA.md                  # 通用人设正文（任意 agent 加载这个）
+    PERSONA.md                  # 通用人设正文（任意 agent 加载这个；专业逆向规范按任务读取）
     ENGINEERING-PRINCIPLES.md   # 工程原则（按需加载）
     WRITING-RULES.md            # 写作规范 Unslop（按需加载）
     WORKFLOWS.md                # 工作流（按需加载）

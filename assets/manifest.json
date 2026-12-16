@@ -1,12 +1,32 @@
 {
   "format": 1,
   "sourceRepository": "zmjde/yeliang-sousou",
-  "sourceCommit": "93a58292a0621bb0f5a076642233ede105e236c4",
+  "sourceCommit": "35c31a196d86293293850d49549d6443953e677e",
   "files": [
     {
       "path": ".gitignore",
       "bytes": 1001,
       "sha256": "1b37229784b92cb5c9a3a97a38dc15484122520e2b34ac9105baba3d5c335327"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 2438,
+      "sha256": "38c218f8f7630ebecaa68d1c50ef0e7eb4f9c8fb5bda48559d0b3377416634e5"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 74470,
+      "sha256": "6930c0ab053ffb460ec85ea3e7ecfdcc8836834ae93204ec0774b4d63c84c983"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1520,
+      "sha256": "d7880c353768a5ed6c79c224b98aa50c20a90233ce9d2b28f62dc78f77772f39"
+    },
+    {
+      "path": "README.md",
+      "bytes": 15104,
+      "sha256": "021bd193bca0e2f295c34cd7296abf371481a41346b373035d2069b2dfe14283"
     },
     {
       "path": "adapters/claude-code.md",
@@ -29,19 +49,9 @@
       "sha256": "2a0bc340ccab176a3b4acb842a4072b91d6715cb666a5f365c272a7b1de8f5d3"
     },
     {
-      "path": "AGENTS.md",
-      "bytes": 2438,
-      "sha256": "38c218f8f7630ebecaa68d1c50ef0e7eb4f9c8fb5bda48559d0b3377416634e5"
-    },
-    {
-      "path": "CHANGELOG.md",
-      "bytes": 73637,
-      "sha256": "3aa2f1f12525133a502d48deed344b794e1e1be71390fe4ac0096d71c4b1a66b"
-    },
-    {
-      "path": "LICENSE",
-      "bytes": 1520,
-      "sha256": "d7880c353768a5ed6c79c224b98aa50c20a90233ce9d2b28f62dc78f77772f39"
+      "path": "plugins/dsh-clock-guard/README.md",
+      "bytes": 2449,
+      "sha256": "39676cfdf6d08df1815620158379ee37508bd7224c4914ed36a2c2d5b2318036"
     },
     {
       "path": "plugins/dsh-clock-guard/cordis.patch.yml",
@@ -59,14 +69,14 @@
       "sha256": "90b05f199c28053a5f1721326867fff5f2a60b8e570a39a4369f0639b936b675"
     },
     {
-      "path": "plugins/dsh-clock-guard/README.md",
-      "bytes": 2449,
-      "sha256": "39676cfdf6d08df1815620158379ee37508bd7224c4914ed36a2c2d5b2318036"
+      "path": "presets/dsh/cordis.patch.yml",
+      "bytes": 41425,
+      "sha256": "6e01f90842bb8ff5545b31db70fdc913b57abf76c161e25984b7f3f3847fb9fb"
     },
     {
-      "path": "presets/dsh/cordis.patch.yml",
-      "bytes": 40120,
-      "sha256": "c757c0bdecde33a26363c66c38a933fb10d0259c10b2932e360364096187323f"
+      "path": "presets/dsh/liangshen/NOTICE",
+      "bytes": 636,
+      "sha256": "301915a6293f95fbc2af8de15548db0d6bc183a5d1c686a5f907accc02fe32c5"
     },
     {
       "path": "presets/dsh/liangshen/agent.cordis.yml",
@@ -92,11 +102,6 @@
       "path": "presets/dsh/liangshen/minimal-prompt.mjs",
       "bytes": 41986,
       "sha256": "23e13dc304baa237725d270c9700053979a22932af4c9a237f494ae5e7b82e67"
-    },
-    {
-      "path": "presets/dsh/liangshen/NOTICE",
-      "bytes": 636,
-      "sha256": "301915a6293f95fbc2af8de15548db0d6bc183a5d1c686a5f907accc02fe32c5"
     },
     {
       "path": "presets/dsh/liangshen/paging.mjs",
@@ -155,8 +160,13 @@
     },
     {
       "path": "presets/generic/PERSONA.md",
-      "bytes": 29351,
-      "sha256": "da1df3ad3fcbbb8944eaae31c3abc01bd2da06352cc85878765d8234f7fec617"
+      "bytes": 30857,
+      "sha256": "f52d9b3734c4014f31f42f6a6e7c46303f49a54fa6071625fc0eb3f600ddb112"
+    },
+    {
+      "path": "presets/generic/REVERSE-ENGINEERING.md",
+      "bytes": 5929,
+      "sha256": "6b44d9e7827213004dd9ac4f5aca8fc226f988c464ecc4b070372088d3c65d12"
     },
     {
       "path": "presets/generic/WORKFLOWS.md",
@@ -169,14 +179,9 @@
       "sha256": "dd9f2bf0beccfce3b875701d407a1968d153306cf9ca5cb2612e89c572b6a9b8"
     },
     {
-      "path": "README.md",
-      "bytes": 14882,
-      "sha256": "383c4e02afb907193f188a04625e254131ded2804666964a798ee1e1aeecad0c"
-    },
-    {
       "path": "tools/loadPersona.mjs",
-      "bytes": 5532,
-      "sha256": "61d3ec0dfbfb13b25eb0c4575137b228572d1767b4c13170b42616d538240c73"
+      "bytes": 5623,
+      "sha256": "addc2242994c0297a20b5e5e83a432b282b504e7ecd471a9f3503e1574728584"
     },
     {
       "path": "tools/progressCheck.mjs",

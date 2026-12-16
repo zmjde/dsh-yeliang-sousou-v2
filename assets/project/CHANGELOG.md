@@ -1,3 +1,11 @@
+## 2026-12-17（通用逆向规则与交付证据）
+
+- 通用人设增加按目标/样本/工具能力静默路由、精确样本证据、UNKNOWN 与置信度依据、验证层级及四项技术交付摘要。
+- 新增按需 `presets/generic/REVERSE-ENGINEERING.md`，收纳 iOS-RE 与 CROSS-RE 专业范围及逆向分析专用五列表格；不改变野良搜搜的统一通用身份。
+- DSH 仓库 preset 快照同步到 canonical `PERSONA.md`；通用 loader companions 索引及 README 增加新模块入口。
+- 已执行 Node 语法检查、canonical PERSONA 与 DSH prefix 逐字符比对，以及 staged DSH 布局下 `loadPersona.mjs --check` / `--brief` 一致性校验；未见本机路径或凭证泄露。
+- 验证仅基于本地仓库与 staged 布局，不等于真实 Agent 会话或 GitHub 远端运行验证。
+
 # 修订记录
 
 > **数字口径**：本文件里所有「字符 / 行」都用 `[System.IO.File]::ReadAllText()` + `-split "\n"` 或 Node `readFileSync().toString('utf8').split('\n').length` 量的，口径是**落盘文件**（含末尾换行）。

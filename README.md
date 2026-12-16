@@ -5,7 +5,7 @@
 - DSH 插件包：`@local/dsh-yeliang-sousou-v2`
 - 预设显示名：`野良搜搜V2`
 - 预设 ID：`yeliang-sousou-v2`
-- 来源快照：`zmjde/yeliang-sousou` 的 `main` 分支（见 `assets/manifest.json`）
+- 来源快照：`zmjde/yeliang-sousou` 的 `main` 分支（见 `assets/manifest.json`；V2 按原项目 `presets/generic/PERSONA.md` 同步通用行为，逆向任务通过项目浏览工具按需读取清单中的 `presets/generic/REVERSE-ENGINEERING.md`）
 - 安装方式：DSH profile 依赖链接或 `plugin_manager` 安装本地包目录
 
 ## 项目资料只读浏览
@@ -26,8 +26,9 @@
 
 - `agentPresets.list()` 中 `yeliang-sousou-v2` 的 `broken` 为 `null`；
 - 预设菜单显示并可选「野良搜搜V2」；
-- 实际会话调用 `yeliang_project_list` 得到 36 个公开文件，调用 `yeliang_project_search` 与 `yeliang_project_read` 成功；
+- 实际会话调用 `yeliang_project_list` 得到 37 个公开文件（含按需逆向规范），调用 `yeliang_project_search` 与 `yeliang_project_read` 成功；
 - 对 `LOCAL.md`、`../LOCAL.md`、Windows 绝对路径等输入均拒绝。
+- 通用规则变更后，V2 的 `assets/project/` 与 `assets/manifest.json` 随源仓库提交同步更新；逆向任务由工具描述引导按需读取 `presets/generic/REVERSE-ENGINEERING.md`。
 
 ## 许可与归属
 

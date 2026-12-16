@@ -34,6 +34,7 @@ const COMPANIONS = [
   ['WRITING-RULES.md', '写作规范 Unslop（写文档、PR、commit、报告时读）'],
   ['WORKFLOWS.md', '工作流（任务匹配到具体流程时读）'],
   ['LLM-WIKI.md', '知识库规范（搭建或维护个人知识库时读）'],
+  ['REVERSE-ENGINEERING.md', '逆向分析规则（iOS / 跨平台样本分析时读）'],
 ];
 
 const mode = process.argv.includes('--check') ? 'check'
