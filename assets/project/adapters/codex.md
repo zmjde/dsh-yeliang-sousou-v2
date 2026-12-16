@@ -2,16 +2,17 @@
 
 Codex CLI 从 `AGENTS.md` 读取项目级指令。仓库自带的 `AGENTS.md` 只是索引；下面的命令把 `presets/generic/PERSONA.md` 追加进去，才是自包含版本。
 
-## 必需的本机启动配置
+## 默认本机启动配置
 
-在用户级 `~/.codex/AGENTS.md` 中配置本机私密根目录（真实路径只存本机，不提交项目）：
+默认私密目录就是当前生效的 `AGENTS.md` 所在目录；在 Codex 中通常是 `~/.codex/AGENTS.md` 所在目录。把以下模板加入用户级 `~/.codex/AGENTS.md`；只有本机要自定义位置时才写 `<PRIVATE_ROOT>` 的真实绝对路径：
 
 ```markdown
-本机私密根目录：<PRIVATE_ROOT 的本机绝对路径>
-每轮读取该目录 RULES.md 与 HANDOFF.md；先处理 HANDOFF 标出的待交接项，再读当天 SESSION-MEMORY.md 中所有未结束及当前相关条目（不覆盖同日其他会话）。仅当任务确需凭证时读 CREDENTIALS.md；需定位规则时才读 LOCAL.md。不得扫描或猜测路径；不可访问时报告未配置/不可访问。按仓库 presets/generic/LOCAL-FILES.md 操作。
+每轮开始先确定私密目录（默认与当前生效的 AGENTS.md 同目录，或本机显式配置的 `<PRIVATE_ROOT>`）；若缺少 CREDENTIALS.md、RULES.md、HANDOFF.md、SESSION-MEMORY.md，直接自动创建空模板，不弹确认、不覆盖已有内容。
+随后读取 RULES.md 与 HANDOFF.md，先处理 HANDOFF 标出的待交接项，再读当天 SESSION-MEMORY.md 中所有未结束及当前相关条目（不覆盖同日其他会话）。
+只有任务确需凭证或任务中获得需要保存的新凭证时，才读写 CREDENTIALS.md；获得凭证后，在确认私密且未被跟踪/公开备份/打包的前提下自动填入，否则要求用户直接填入，不回显凭证值。不得扫描或猜测路径；不可访问时报告。按仓库 presets/generic/LOCAL-FILES.md 操作。
 ```
 
-真实绝对路径只填入本机 `~/.codex/AGENTS.md`，不要放进项目级 AGENTS.md 或公开仓库。仅复制 PERSONA.md 不会自动加载私密文件；用户级规则必须实际生效。
+自定义位置的真实路径只填入本机 `~/.codex/AGENTS.md`，不要放进项目级 AGENTS.md 或公开仓库。仅复制 PERSONA.md 不会自动加载私密文件；用户级规则必须实际生效。
 
 ## 项目级
 
@@ -38,7 +39,7 @@ cat /path/to/yeliang-sousou/presets/generic/PERSONA.md >> ~/.codex/AGENTS.md
 
 ## 私密文件协议
 
-每轮读取顺序和日切状态以用户级启动规则配置的本机私密根目录为准，详见 [`presets/generic/LOCAL-FILES.md`](../presets/generic/LOCAL-FILES.md)。用户级 `~/.codex/AGENTS.md` 已配置必读步骤时，不要在项目文件重复第二套路径或规则；缺失时报告未配置，不猜路径。
+每轮读取顺序、自动创建四文件与日切状态默认以当前生效的 `AGENTS.md` 同目录为准（或显式配置的本机私密目录），详见 [`presets/generic/LOCAL-FILES.md`](../presets/generic/LOCAL-FILES.md)。用户级 `~/.codex/AGENTS.md` 已配置必读步骤时，不要在项目文件重复第二套路径或规则；目录无法确定时如实说明，不猜路径。
 
 ## 工具名映射
 

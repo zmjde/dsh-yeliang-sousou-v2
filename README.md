@@ -29,6 +29,7 @@
 - 实际会话调用 `yeliang_project_list` 得到 37 个公开文件（含按需逆向规范），调用 `yeliang_project_search` 与 `yeliang_project_read` 成功；
 - 对 `LOCAL.md`、`../LOCAL.md`、Windows 绝对路径等输入均拒绝。
 - 通用规则变更后，V2 的 `assets/project/` 与 `assets/manifest.json` 随源仓库提交同步更新；逆向任务由工具描述引导按需读取 `presets/generic/REVERSE-ENGINEERING.md`。
+- 本机四文件（`CREDENTIALS.md`、`RULES.md`、`HANDOFF.md`、`SESSION-MEMORY.md`）按已同步规则的默认位置与自动创建流程处理；全文见快照中的 `presets/generic/LOCAL-FILES.md`。
 
 ## 许可与归属
 

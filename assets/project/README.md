@@ -8,7 +8,7 @@
 
 人设正文在 [`presets/generic/PERSONA.md`](./presets/generic/PERSONA.md)，纯文本，无格式依赖，任何能吃 system prompt 的 agent 都能直接加载。
 
-跨 Agent 的本机文件协议在 [`presets/generic/LOCAL-FILES.md`](./presets/generic/LOCAL-FILES.md)：`CREDENTIALS.md`、`RULES.md`、`HANDOFF.md`、`SESSION-MEMORY.md` 四类文件只放在本机私密根目录，`LOCAL.md` 也只放在该私密根目录作为本机定位/部署索引，公开仓库只保留职责和接入协议。每个 Agent 必须由本机用户级启动规则配置私密根目录定位；只写在 adapter 中不代表自动加载。当天会话按日期和任务标识追加到 `SESSION-MEMORY.md`；每个新日首次工作时按 `LOCAL-FILES.md` 处理所有早于当天的待交接条目：幂等更新到 `HANDOFF.md`，成功后标记已交接但保留原文，失败或冲突时保持待交接。新会话优先读 `HANDOFF.md`，凭证仅按需读取。`.gitignore` 仅防普通误提交，不是安全边界；找不到/无权访问私密根目录时不得扫描或猜路径。
+跨 Agent 的本机文件协议在 [`presets/generic/LOCAL-FILES.md`](./presets/generic/LOCAL-FILES.md)：`CREDENTIALS.md`、`RULES.md`、`HANDOFF.md`、`SESSION-MEMORY.md` 四类文件默认放在当前生效的 `AGENTS.md` 同目录（若显式配置 `<PRIVATE_ROOT>` 则以其为准）；每轮开始若缺失则自动创建空模板，不弹确认、不覆盖已有内容。`LOCAL.md` 是可选的本机定位/部署索引，不要求自动创建。公开仓库只保留职责、空模板和接入协议，不保存真实私密内容。任务中获得新凭证后，在确认 `CREDENTIALS.md` 属于本机私密目录、未被 Git 跟踪、已排除公开备份/打包且权限受限时自动填入本次字段（不回显凭证值）；无法确认保护或写入能力时，要求用户直接把凭证填入该文件。当天会话按日期和任务标识追加到 `SESSION-MEMORY.md`；每个新日首次工作时按 `LOCAL-FILES.md` 处理所有早于当天的待交接条目：幂等更新到 `HANDOFF.md`，成功后标记已交接但保留原文，失败或冲突时保持待交接。`.gitignore` 仅防普通误提交，不是安全边界；目录无法确定/无权访问时如实报告，不得扫描或猜路径。
 
 ## 三条核心主张
 
@@ -35,7 +35,7 @@
 
 ## 按需加载的配套文件
 
-这五个文件**不常驻系统提示词**，收到相关任务再读。固定开销只算 `PERSONA.md` 的约 1.1 万字符（以 `loadPersona.mjs --brief` 报数为准），配套文件共 46 KB 按需进场。
+这五个文件**不常驻系统提示词**，收到相关任务再读。固定开销只算 `PERSONA.md` 的约 1.3 万字符（以 `loadPersona.mjs --brief` 报数为准），配套文件共 46 KB 按需进场。
 
 | 文件 | 内容 | 何时读 |
 |---|---|---|
@@ -77,7 +77,7 @@ tools/                          # 把规矩变成可执行检查的两个脚本
 
 `tools/` 下两个文件是指向 `%DSH_CONFIG%\persona\` 的**硬链接**（Windows `New-Item -ItemType HardLink`），同一份内容两个路径，改任一处即同步，不会漂移。
 
-`LOCAL.md` 是跑 DSH 的机器上自建的本机配置文件（本机路径、凭证库位置、推送通道），**不入库**，仓库里没有它，`.gitignore` 已排除。文档里的 `%DSH_CONFIG%`、`%DSH_INSTALL%`、`%DSH_BACKUP%`、`%USERPROFILE%` 是目录占位符，映射同样写在 `LOCAL.md`。
+`LOCAL.md` 是可选的本机部署说明（本机路径、凭证库位置、推送通道），默认与当前生效的 `AGENTS.md` 同目录且不入库；四个专用文件也默认位于该目录并在缺失时自动创建空模板，均被 `.gitignore` 排除。文档里的 `%DSH_CONFIG%`、`%DSH_INSTALL%`、`%DSH_BACKUP%`、`%USERPROFILE%` 是目录占位符，映射同样写在 `LOCAL.md`。
 
 ## 为什么规矩要配脚本
 

@@ -2,16 +2,17 @@
 
 这类工具的规则文件路径各不相同，内容都是同一份 `PERSONA.md`。
 
-## 所有编辑器的用户级启动规则（必需）
+## 所有编辑器的默认启动规则
 
-仅在 Cursor 中，将以下模板加入 Cursor 用户级全局规则；Windsurf、Cline/Roo、Zed、Continue 等其它工具须把等价文本加入各自实际加载的用户级规则。只在本机把 `<PRIVATE_ROOT>` 替换为私密根目录绝对路径：
+将以下模板加入各工具实际加载的用户级规则（Cursor 为全局 User Rules；Windsurf、Cline/Roo、Zed、Continue 等同样处理）。默认私密目录是与当前生效 `AGENTS.md` 同目录；当前工具没有 `AGENTS.md` 时，用其用户级规则文件所在目录。只有本机要自定义位置时才写 `<PRIVATE_ROOT>` 真实绝对路径：
 
 ```markdown
-本机私密根目录：<PRIVATE_ROOT 的本机绝对路径>
-每轮读取该目录 RULES.md 与 HANDOFF.md；先处理 HANDOFF 标出的待交接项，再读当天 SESSION-MEMORY.md 中所有未结束及当前相关条目（不覆盖同日其他会话）。只有任务确需凭证时才读 CREDENTIALS.md；需定位规则时才读 LOCAL.md。不得扫描其他目录、猜测路径或越权读取；不可访问时报告未配置/不可访问。按仓库 presets/generic/LOCAL-FILES.md 执行日切与交接。
+每轮开始先确定私密目录（默认与当前生效的 AGENTS.md 同目录，或本机显式配置的 `<PRIVATE_ROOT>`）；若缺少 CREDENTIALS.md、RULES.md、HANDOFF.md、SESSION-MEMORY.md，直接自动创建空模板，不弹确认、不覆盖已有内容。
+随后读取 RULES.md 与 HANDOFF.md，先处理 HANDOFF 标出的待交接项，再读当天 SESSION-MEMORY.md 中所有未结束及当前相关条目（不覆盖同日其他会话）。
+只有任务确需凭证或任务中获得需要保存的新凭证时，才读写 CREDENTIALS.md；获得凭证后，在确认私密且未被跟踪/公开备份/打包的前提下自动填入，否则要求用户直接填入，不回显凭证值。不得扫描其他目录、猜测路径或越权读取；不可访问时报告。按仓库 presets/generic/LOCAL-FILES.md 执行日切与交接。
 ```
 
-将真实路径仅填入对应工具的本机用户级全局规则，不写入项目 `.mdc`、`.windsurfrules` 或仓库。此用户级规则必须由对应工具实际加载；仅复制 PERSONA.md 不代表四文件协议已接通。
+自定义位置的真实路径仅填入对应工具的本机用户级规则，不写入项目 `.mdc`、`.windsurfrules` 或公开仓库。此规则必须由对应工具实际加载；仅复制 `PERSONA.md` 不代表四文件协议已接通。
 
 ## Cursor
 

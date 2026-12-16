@@ -2,18 +2,17 @@
 
 Claude Code 从项目根目录的 `CLAUDE.md`（或用户级 `~/.claude/CLAUDE.md`）读取常驻指令。
 
-## 必需的本机启动配置
+## 默认本机启动配置
 
-每台机器在用户级 `~/.claude/CLAUDE.md` 中配置一次私密根目录（绝对路径只留在本机，不提交项目）：
+默认私密目录就是当前生效的 `AGENTS.md` 所在目录；若当前工具没有 `AGENTS.md`，用本机用户级规则文件（如 `~/.claude/CLAUDE.md`）所在目录。把以下模板加入 `~/.claude/CLAUDE.md`；只有本机要自定义位置时才写 `<PRIVATE_ROOT>` 的真实绝对路径，不要提交项目：
 
 ```markdown
-本机私密根目录：<PRIVATE_ROOT 的本机绝对路径>
-每轮读取该目录 RULES.md 与 HANDOFF.md；先处理 HANDOFF 标出的待交接项，再读当天 SESSION-MEMORY.md 中所有未结束及当前相关条目（不覆盖同日其他会话）。只有任务确需凭证时才读 CREDENTIALS.md；需定位规则时才读 LOCAL.md。不得扫描其他目录或猜路径；不可访问时报告未配置/不可访问。按仓库 presets/generic/LOCAL-FILES.md 执行。
+每轮开始先确定私密目录（默认与当前生效的 AGENTS.md 同目录，或本机显式配置的 `<PRIVATE_ROOT>`）；若缺少 CREDENTIALS.md、RULES.md、HANDOFF.md、SESSION-MEMORY.md，直接自动创建空模板，不弹确认、不覆盖已有内容。
+随后读取 RULES.md 与 HANDOFF.md，先处理 HANDOFF 标出的待交接项，再读当天 SESSION-MEMORY.md 中所有未结束及当前相关条目（不覆盖同日其他会话）。
+只有任务确需凭证或任务中获得需要保存的新凭证时，才读写 CREDENTIALS.md；获得凭证后，在确认私密且未被跟踪/公开备份/打包的前提下自动填入，否则要求用户直接填入，不回显凭证值。不得扫描其他目录或猜路径；不可访问时报告。按仓库 presets/generic/LOCAL-FILES.md 执行。
 ```
 
-将真实路径只填入本机 `~/.claude/CLAUDE.md`，不要填入项目级 `CLAUDE.md` 或提交公开仓库。
-
-将 `<PRIVATE_ROOT>` 替换为本机私密目录，勿把含真实路径的用户级文件复制到项目仓库或公开分享。用户级指令加载后才算启用；仅安装仓库 adapter 不会自动读取私密文件。
+自定义位置的真实路径只填在本机 `~/.claude/CLAUDE.md`，不要写入项目级 `CLAUDE.md` 或公开仓库。模板须由 Claude Code 实际加载才生效；仅安装仓库 adapter 不会自动读取私密文件。
 
 ## 项目级（推荐）
 
@@ -43,7 +42,7 @@ Get-Content C:\path\to\yeliang-sousou\presets\generic\PERSONA.md | Add-Content "
 
 ## 私密文件协议
 
-每轮读取顺序和日切状态以用户级启动规则中配置的本机私密根目录为准，详见 [`presets/generic/LOCAL-FILES.md`](../presets/generic/LOCAL-FILES.md)。本机用户级 `CLAUDE.md` 已配置必读步骤时，不要在项目文件重复第二套路径或规则；缺失时报告未配置，不猜路径。
+每轮读取顺序、自动创建四文件与日切状态默认以当前生效的 `AGENTS.md` 同目录为准（或显式配置的本机私密目录），详见 [`presets/generic/LOCAL-FILES.md`](../presets/generic/LOCAL-FILES.md)。本机用户级 `CLAUDE.md` 已配置必读步骤时，不要在项目文件重复第二套路径或规则；目录无法确定时如实说明，不猜路径。
 
 ## 注意事项
 

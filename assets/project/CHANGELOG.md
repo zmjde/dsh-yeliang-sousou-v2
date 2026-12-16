@@ -1,3 +1,10 @@
+## 2026-12-17（本机四文件自动创建与凭证填入）
+
+- 默认本机私密目录改为当前生效的 `AGENTS.md` 所在目录；显式 `<PRIVATE_ROOT>` 仍优先。`CREDENTIALS.md`、`RULES.md`、`HANDOFF.md`、`SESSION-MEMORY.md` 缺失时直接自动创建空模板，不弹确认、不覆盖已有内容；`LOCAL.md` 改为可选。
+- 新凭证可写入受保护凭证库，或在确认 `CREDENTIALS.md` 位于私密目录、未被 Git 跟踪、排除公开备份/打包且权限受限时自动填入；否则要求用户自行填入，不在对话/日志/代码中复述。
+- 同步 DSH preset prefix、通用配套协议、Claude Code/Codex/Cursor/DSH adapter 与 V2 资料快照；AGENTS.md 同目录可自动生成四份空模板。
+- 验证：canonical `PERSONA.md` 与 DSH prefix 逐字符一致（13,054 字符 / 265 行）；staged DSH 布局下 `loadPersona.mjs --check` 返回 `synced / synced / same`、`--brief` 正常列出五个配套文件；AGENTS.md 同目录四份空模板已创建，仓库根目录的四份被 Git 忽略；`git diff --check` 通过。尚未进行真实新会话行为或凭证自动写入测试。
+
 ## 2026-12-17（通用逆向规则与交付证据）
 
 - 通用人设增加按目标/样本/工具能力静默路由、精确样本证据、UNKNOWN 与置信度依据、验证层级及四项技术交付摘要。
