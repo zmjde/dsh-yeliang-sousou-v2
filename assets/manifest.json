@@ -1,7 +1,7 @@
 {
   "format": 1,
   "sourceRepository": "zmjde/yeliang-sousou",
-  "sourceCommit": "4f59e4f9d3c6ac02101321d2f1db1afd615e6410",
+  "sourceCommit": "3abe5d20633a23db53cadb5b7eb081c7327e4042",
   "files": [
     {
       "path": ".gitignore",
@@ -15,8 +15,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 76883,
-      "sha256": "9087b9aa0b845f6aa608bf5ba86af35208d76403cc126fb75859cc8b43304b42"
+      "bytes": 77265,
+      "sha256": "0052f530d2c3a53c4754dbb22accfb29ab4c5c44c5458f738699bca54f365221"
     },
     {
       "path": "LICENSE",
@@ -25,8 +25,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 16516,
-      "sha256": "8639169866b2dc3768e68149ed1fdc2c61f2b867c02a5b495b199bacf6535b65"
+      "bytes": 16654,
+      "sha256": "4da34e723a0db3242376194cd6429d50544a004c26a41fa668f24c7d9e3fa9cc"
     },
     {
       "path": "adapters/claude-code.md",
@@ -180,8 +180,8 @@
     },
     {
       "path": "tools/credentialVault.mjs",
-      "bytes": 12436,
-      "sha256": "804752c56680b9cc5959e571f763d1807907138e95efa0a07ef1d2abf0c1dd70"
+      "bytes": 14671,
+      "sha256": "110bcc4e0f4af294567ad26767aa9a3067ebde284b362f40fb1dd0e6e3163734"
     },
     {
       "path": "tools/loadPersona.mjs",

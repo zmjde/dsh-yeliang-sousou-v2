@@ -35,9 +35,34 @@ function encodePs(script) {
   return Buffer.from(script, 'utf16le').toString('base64');
 }
 
+function systemExe(name) {
+  const root = process.env.SystemRoot || process.env.windir || 'C:\\Windows';
+  const candidates = [];
+  if (name.toLowerCase() === 'powershell.exe') candidates.push(path.join(root, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe'));
+  candidates.push(path.join(root, 'System32', name), name);
+  for (const candidate of candidates) {
+    try { if (fs.existsSync(candidate)) return candidate; } catch {}
+  }
+  return name;
+}
+
+function runSystemExe(name, args) {
+  const result = spawnSync(systemExe(name), args, {
+    encoding: 'utf8',
+    windowsHide: true,
+    maxBuffer: 4 * 1024 * 1024,
+  });
+  if (result.error) throw new Error(`${name} unavailable: ${result.error.message}`);
+  if (result.status !== 0) {
+    const detail = (result.stderr || result.stdout || '').trim().replace(/\s+/g, ' ').slice(0, 600);
+    throw new Error(`${name} failed (${result.status}): ${detail}`);
+  }
+  return result.stdout;
+}
+
 function runPs(script, options = {}) {
   const result = spawnSync(
-    'powershell.exe',
+    systemExe('powershell.exe'),
     ['-NoProfile', '-NonInteractive', '-EncodedCommand', encodePs(script)],
     {
       input: options.input,
@@ -55,7 +80,9 @@ function runPs(script, options = {}) {
   return result.stdout;
 }
 
-const PROTECT_PS = `Add-Type -AssemblyName System.Security
+const PROTECT_PS = `$ErrorActionPreference = 'Stop'
+$asm = [System.Reflection.Assembly]::LoadWithPartialName('System.Security')
+if (-not $asm) { $asm = [System.Reflection.Assembly]::Load('System.Security, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a') }
 $raw = [Console]::In.ReadToEnd().Trim()
 if (-not $raw) { throw 'Missing plaintext input' }
 $plain = [Convert]::FromBase64String($raw)
@@ -63,33 +90,14 @@ $cipher = [System.Security.Cryptography.ProtectedData]::Protect($plain, $null, [
 [Console]::Out.Write([Convert]::ToBase64String($cipher))
 `;
 
-const UNPROTECT_PS = `Add-Type -AssemblyName System.Security
+const UNPROTECT_PS = `$ErrorActionPreference = 'Stop'
+$asm = [System.Reflection.Assembly]::LoadWithPartialName('System.Security')
+if (-not $asm) { $asm = [System.Reflection.Assembly]::Load('System.Security, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a') }
 $raw = [Console]::In.ReadToEnd().Trim()
 if (-not $raw) { throw 'Missing ciphertext input' }
 $cipher = [Convert]::FromBase64String($raw)
 $plain = [System.Security.Cryptography.ProtectedData]::Unprotect($cipher, $null, [System.Security.Cryptography.DataProtectionScope]::CurrentUser)
 [Console]::Out.Write([Convert]::ToBase64String($plain))
-`;
-
-const IDENTITY_PS = `[System.Security.Principal.WindowsIdentity]::GetCurrent().Name`;
-
-const ACL_PS = `$ErrorActionPreference = 'Stop'
-$paths = @($env:YELIANG_ACL_PATHS | ConvertFrom-Json)
-$out = @()
-foreach ($p in $paths) {
-  if (Test-Path -LiteralPath $p) {
-    $acl = Get-Acl -LiteralPath $p
-    $rules = @($acl.Access | ForEach-Object {
-      [pscustomobject]@{
-        identity = $_.IdentityReference.Value
-        allow = ($_.AccessControlType.ToString() -eq 'Allow')
-        rights = $_.FileSystemRights.ToString()
-      }
-    })
-    $out += [pscustomobject]@{ path = $p; rules = $rules }
-  }
-}
-ConvertTo-Json -InputObject $out -Depth 6 -Compress
 `;
 
 function protectValue(value) {
@@ -102,37 +110,70 @@ function unprotectValue(cipher) {
   return Buffer.from(b64, 'base64').toString('utf8');
 }
 
-function currentWindowsUser() {
-  return runPs(IDENTITY_PS).trim();
+function currentWindowsIdentity() {
+  const name = runSystemExe('whoami.exe', []).trim();
+  if (!name) throw new Error('无法读取当前 Windows 身份。');
+  let sid = '';
+  try {
+    const csv = runSystemExe('whoami.exe', ['/user', '/fo', 'csv', '/nh']).trim();
+    const match = csv.match(/"([^"]+)"\s*,\s*"(S-[^"]+)"/i);
+    if (match) sid = match[2];
+  } catch {}
+  const allowed = new Set([
+    name.toLowerCase(),
+    'nt authority\\system',
+    'builtin\\administrators',
+    's-1-5-18',
+    's-1-5-32-544',
+  ]);
+  if (sid) allowed.add(sid.toLowerCase());
+  return { name, sid, allowed };
+}
+
+function parseIcaclsEntries(output, target) {
+  const resolved = path.resolve(target);
+  const prefix = resolved.toLowerCase();
+  const entries = [];
+  for (const raw of String(output).split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    const colon = line.lastIndexOf(':');
+    if (colon < 0) continue;
+    const rights = line.slice(colon + 1).trim();
+    if (!/^(\([^()]+\))+$/.test(rights)) continue;
+    let left = line.slice(0, colon).trim();
+    if (left.toLowerCase().startsWith(prefix)) {
+      left = left.slice(resolved.length).trim();
+    } else {
+      const backslash = resolved.replaceAll('/', '\\');
+      if (left.toLowerCase().startsWith(backslash.toLowerCase())) left = left.slice(backslash.length).trim();
+    }
+    if (!left) continue;
+    entries.push({ identity: left.replace(/^\*/, ''), rights, deny: /\(DENY\)/i.test(rights) });
+  }
+  return entries;
 }
 
 function assertWindowsAcl(paths) {
   if (process.platform !== 'win32') {
     throw new Error('credentialVault 目前仅实现 Windows DPAPI；其他系统请使用操作系统凭证库或由用户通过安全提示填写。');
   }
-  const user = currentWindowsUser();
-  const allowed = new Set([user.toLowerCase(), 'nt authority\\system', 'builtin\\administrators']);
-  const raw = runPs(ACL_PS, { env: { YELIANG_ACL_PATHS: JSON.stringify(paths) } }).trim();
-  const parsed = raw ? JSON.parse(raw) : [];
-  const flatten = (value) => {
-    if (Array.isArray(value)) return value.flatMap(flatten);
-    if (value && typeof value === 'object' && 'rules' in value) return [value];
-    return [];
-  };
-  const entries = flatten(parsed);
-  if (entries.length === 0) throw new Error('无法读取私密目录 ACL；拒绝写入凭证。');
-  for (const entry of entries) {
-    const rules = Array.isArray(entry.rules) ? entry.rules : entry.rules ? [entry.rules] : [];
-    for (const rule of rules) {
-      if (!rule.allow) continue;
-      const identity = String(rule.identity || '').toLowerCase();
-      if (!allowed.has(identity)) {
-        const where = typeof entry.path === 'string' ? entry.path : '私密目录';
-        throw new Error(`私密目录 ACL 仍允许未授权主体 ${rule.identity} (${rule.rights})：${where}`);
+  const identity = currentWindowsIdentity();
+  for (const target of paths) {
+    const raw = runSystemExe('icacls.exe', [path.resolve(target)]);
+    const entries = parseIcaclsEntries(raw, target);
+    if (entries.length === 0) throw new Error(`无法读取 ACL（icacls 未返回有效条目）：${target}`);
+    let hasAllow = false;
+    for (const entry of entries) {
+      if (entry.deny) continue;
+      hasAllow = true;
+      if (!identity.allowed.has(entry.identity.toLowerCase())) {
+        throw new Error(`私密目录 ACL 仍允许未授权主体 ${entry.identity} (${entry.rights})：${target}。请收紧为仅当前用户、SYSTEM、Administrators 后重试。`);
       }
     }
+    if (!hasAllow) throw new Error(`ACL 未包含可用的允许条目：${target}`);
   }
-  return user;
+  return identity.name;
 }
 
 function resolvePrivateDir(explicitDir) {
@@ -157,6 +198,16 @@ function resolvePrivateDir(explicitDir) {
 
 function assertGitIsolation(privateDir) {
   const inside = spawnSync('git', ['-C', privateDir, 'rev-parse', '--is-inside-work-tree'], { encoding: 'utf8' });
+  if (inside.error) {
+    let current = path.resolve(privateDir);
+    while (true) {
+      if (fs.existsSync(path.join(current, '.git'))) throw new Error('git 不可用，无法确认仓库内私密文件的忽略/未跟踪状态；拒绝写入凭证。');
+      const parent = path.dirname(current);
+      if (parent === current) break;
+      current = parent;
+    }
+    return false;
+  }
   if (inside.status !== 0 || inside.stdout.trim() !== 'true') return false;
   for (const [label, name] of [['CREDENTIALS.md', CREDENTIALS_FILE], ['vault file', VAULT_FILE]]) {
     const tracked = spawnSync('git', ['-C', privateDir, 'ls-files', '--error-unmatch', '--', name], { encoding: 'utf8' });
