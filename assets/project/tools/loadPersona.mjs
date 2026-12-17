@@ -25,7 +25,12 @@ const CONFIG = process.env.DSH_CONFIG
   || resolve(HERE, '..');
 const ROOT = join(CONFIG, 'yeliang-sousou', 'presets', 'generic');
 const PERSONA = join(ROOT, 'PERSONA.md');
-const PRESET = join(CONFIG, 'plugins', 'dsh-preset-yeliang-sousou', 'cordis.patch.yml');
+// 活 preset 目录名随部署形态变化：V1 用 dsh-preset-yeliang-sousou，V2 用 dsh-yeliang-sousou-v2。
+// 按顺序取第一个实际存在的，避免插件改名后 --check 直接报 missing。
+const PRESET_CANDIDATES = ['dsh-preset-yeliang-sousou', 'dsh-yeliang-sousou-v2'];
+const PRESET_DIR = PRESET_CANDIDATES.find((d) => existsSync(join(CONFIG, 'plugins', d, 'cordis.patch.yml')))
+  || PRESET_CANDIDATES[0];
+const PRESET = join(CONFIG, 'plugins', PRESET_DIR, 'cordis.patch.yml');
 const REPO_PRESET = join(CONFIG, 'yeliang-sousou', 'presets', 'dsh', 'cordis.patch.yml');
 const REPO_AGENTS = join(CONFIG, 'yeliang-sousou', 'AGENTS.md');
 const LIVE_AGENTS = join(CONFIG, 'AGENTS.md');
@@ -58,7 +63,8 @@ const sections = persona.split('\n').filter((l) => /^## /.test(l)).map((l) => l.
 // 与 preset prefix 比对，确认两处没漂移
 function readPresetPrefix(file) {
   if (!existsSync(file)) return { state: 'missing', chars: 0 };
-  const yml = readFileSync(file, 'utf8');
+  // 活插件里的 cordis.patch.yml 可能是 CRLF（Windows 工具写出），先归一，否则匹配不到 prefix 块
+  const yml = readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
   // 粗略提取 prefix 块：从 "prefix: |" 到下一个同级 "- id:" 行，去掉缩进
   const m = yml.match(/^(\s+)prefix: \|\n([\s\S]*?)(?=^\s+- id: )/m);
   if (!m) return { state: 'unparsed', chars: 0 };
@@ -87,7 +93,7 @@ report.push(`大小    ${persona.length} 字符 / ${lineCount} 行`);
 report.push(`指纹    sha256:${sha}`);
 report.push(`修改    ${mtime}`);
 report.push(`章节    ${sections.length} 个：${sections.join(' / ')}`);
-report.push(`同步    ${preset.state}${preset.chars ? `（preset prefix ${preset.chars} 字符）` : ''}`);
+report.push(`同步    ${preset.state}（插件 ${PRESET_DIR}${preset.chars ? `，prefix ${preset.chars} 字符` : ''}）`);
 report.push(`仓库版  ${repoPreset.state}（presets/dsh/cordis.patch.yml）`);
 report.push(`契约    AGENTS.md ${agentsState}`);
 report.push('');

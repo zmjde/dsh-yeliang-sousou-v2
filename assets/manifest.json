@@ -1,7 +1,7 @@
 {
   "format": 1,
   "sourceRepository": "zmjde/yeliang-sousou",
-  "sourceCommit": "0281262ded7f0a344ce2eb5d92602a47cc8936c5",
+  "sourceCommit": "241106a6792d4a8815f5111f037efc97db6d5bd4",
   "files": [
     {
       "path": ".gitignore",
@@ -180,8 +180,8 @@
     },
     {
       "path": "tools/loadPersona.mjs",
-      "bytes": 5623,
-      "sha256": "addc2242994c0297a20b5e5e83a432b282b504e7ecd471a9f3503e1574728584"
+      "bytes": 6193,
+      "sha256": "5928d7939beeb2cf4be9506a6d3d1714ff5af92c094d26da81f8a1f6f9a9349d"
     },
     {
       "path": "tools/progressCheck.mjs",
