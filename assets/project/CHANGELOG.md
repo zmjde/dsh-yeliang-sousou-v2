@@ -1,3 +1,10 @@
+## 2026-12-17（会话“加入凭证”语义与字段索引自动维护）
+
+- 规则明确：用户说“这个加入凭证”“加入凭证”“存为凭证”“记到凭证”等，即授权把当前会话刚提供或指代的凭证保存到受保护凭证库；直接通过 `tools/credentialVault.mjs put <field>` 的 stdin/环境变量输入完成，不把值放进命令行参数、不回显、不要求用户改去手工运行 PowerShell，仅在指代或字段名有歧义时问最小问题。
+- `credentialVault.mjs` 的 `put`/`delete` 自动维护 `CREDENTIALS.md` 中的字段索引块（只记字段名，不记凭证值或密文）；ACL 解析忽略 Windows mandatory label 行。
+- 同步 AGENTS.md、PERSONA.md、LOCAL-FILES.md、Claude Code/Codex/Cursor/DSH adapter、README 与 V2 公开快照。
+- 验证：在 `PSModulePath` 指向不存在目录的环境下，非 DSH 临时目录完成 `status → put → get → list → delete`（退出码全部 0）；`put` 后 `CREDENTIALS.md` 只出现字段名，不出现测试明文；`delete` 后字段索引清空、`local.credentials` 自动删除；未写入任何真实凭证。
+
 ## 2026-12-17（凭证受保护存储与跨 Agent 凭证库）
 
 - 新增 `tools/credentialVault.mjs`：跨 Agent 工具通用的 Windows DPAPI（CurrentUser）加密凭证库；密文保存在私密目录的 `local.credentials`，支持 `status/list/put/get/delete`；凭证只从 stdin 或环境变量读取，不出现在命令行参数。

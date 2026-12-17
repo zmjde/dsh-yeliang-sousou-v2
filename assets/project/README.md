@@ -98,7 +98,7 @@ printf '%s' "$SECRET" | node tools/credentialVault.mjs put api_key   # 跨 Agent
 node tools/credentialVault.mjs list                                # 只列字段名
 ```
 
-`credentialVault.mjs` 不依赖 DSH；其他 Agent 工具克隆本项目后同样可调用（默认定位克隆根或传入 `--dir <AGENTS.md 所在目录>`/`YELIANG_PRIVATE_DIR`）。凭证值只通过 stdin 或环境变量传入并加密保存到 `local.credentials`；非 Windows 使用操作系统凭证库。 ACL 检查直接调用系统 `icacls.exe` / `whoami.exe`，不依赖 PowerShell 模块；DPAPI 使用系统 PowerShell 的 .NET 接口。
+`credentialVault.mjs` 不依赖 DSH；其他 Agent 工具克隆本项目后同样可调用（默认定位克隆根或传入 `--dir <AGENTS.md 所在目录>`/`YELIANG_PRIVATE_DIR`）。凭证值只通过 stdin 或环境变量传入并加密保存到 `local.credentials`，工具会自动维护 `CREDENTIALS.md` 字段索引；非 Windows 使用操作系统凭证库。 ACL 检查直接调用系统 `icacls.exe` / `whoami.exe`，不依赖 PowerShell 模块；DPAPI 使用系统 PowerShell 的 .NET 接口。用户说“这个加入凭证”“加入凭证”“存为凭证”等即表示要把当前会话刚提供或指代的凭证保存进凭证库；直接调用 `credentialVault.mjs put` 完成，不要以聊天密码无法安全传入命令为由拒绝或要求用户改跑手工命令。
 
 `progressCheck.mjs` 解析 `session.v4.jsonl.zstd` 时踩过四个坑，都已固化在代码注释里：会话是**一行一帧的多帧 zstd**（`zstdDecompressSync` 只解第一帧，2.3 MB 文件只解出 193 B 的 header）；流式解压遇到第二帧报 `Unknown frame descriptor`；必须按 `28b52ffd` 魔数切帧逐帧解；只认 `assistant/message` 里 `type:"text"` 的块首匹配（`reasoning` 草稿和 `tool-call` 参数里贴的样例都不是汇报）。
 

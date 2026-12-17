@@ -25,6 +25,8 @@ const CREDENTIALS_FILE = 'CREDENTIALS.md';
 const VAULT_FORMAT = 'yeliang-credential-vault-v1';
 const PROTECTION = 'windows-dpapi-current-user';
 const FIELD_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
+const INDEX_START = '<!-- yeliang-vault-index:start -->';
+const INDEX_END = '<!-- yeliang-vault-index:end -->';
 
 function fail(message, code = 1) {
   process.stderr.write(`credentialVault: ${message}\n`);
@@ -149,6 +151,7 @@ function parseIcaclsEntries(output, target) {
       if (left.toLowerCase().startsWith(backslash.toLowerCase())) left = left.slice(backslash.length).trim();
     }
     if (!left) continue;
+    if (/^mandatory label[\\\s]/i.test(left)) continue;
     entries.push({ identity: left.replace(/^\*/, ''), rights, deny: /\(DENY\)/i.test(rights) });
   }
   return entries;
@@ -260,6 +263,27 @@ function writeVault(vaultPath, vault) {
   }
 }
 
+function updateCredentialIndex(credentialsPath, fields) {
+  const sorted = [...fields].sort();
+  const lines = [INDEX_START, '## 凭证字段索引（由 credentialVault.mjs 维护，不含凭证值）', ''];
+  if (sorted.length > 0) {
+    for (const field of sorted) lines.push(`- \`${field}\``);
+  } else {
+    lines.push('（暂无字段）');
+  }
+  lines.push(INDEX_END);
+  const block = lines.join('\n');
+  let text = fs.readFileSync(credentialsPath, 'utf8');
+  const start = text.indexOf(INDEX_START);
+  const end = text.indexOf(INDEX_END);
+  if (start !== -1 && end !== -1 && end > start) {
+    text = text.slice(0, start) + block + text.slice(end + INDEX_END.length);
+  } else {
+    text = text.replace(/\s*$/, '') + '\n\n' + block + '\n';
+  }
+  fs.writeFileSync(credentialsPath, text, 'utf8');
+}
+
 function parseArgs(argv) {
   let dirOption;
   const rest = [];
@@ -331,12 +355,15 @@ function main() {
     const cipher = protectValue(value);
     vault.fields[field] = cipher;
     writeVault(state.vaultPath, vault);
+    let indexWarning;
+    try { updateCredentialIndex(state.credentialsPath, Object.keys(vault.fields)); } catch (error) { indexWarning = error.message; }
     process.stdout.write(JSON.stringify({
       ok: true,
       field,
       vaultFile: VAULT_FILE,
       protection: PROTECTION,
       fields: Object.keys(vault.fields).sort(),
+      ...(indexWarning ? { warning: `凭证已加密保存，但 CREDENTIALS.md 索引更新失败：${indexWarning}` } : { indexUpdated: true }),
     }, null, 2) + '\n');
     return;
   }
@@ -350,7 +377,16 @@ function main() {
     } else {
       writeVault(state.vaultPath, vault);
     }
-    process.stdout.write(JSON.stringify({ ok: true, removed: field, vaultFile: VAULT_FILE, fields: Object.keys(vault.fields).sort(), vaultExists: fs.existsSync(state.vaultPath) }, null, 2) + '\n');
+    let indexWarning;
+    try { updateCredentialIndex(state.credentialsPath, Object.keys(vault.fields)); } catch (error) { indexWarning = error.message; }
+    process.stdout.write(JSON.stringify({
+      ok: true,
+      removed: field,
+      vaultFile: VAULT_FILE,
+      fields: Object.keys(vault.fields).sort(),
+      vaultExists: fs.existsSync(state.vaultPath),
+      ...(indexWarning ? { warning: `凭证库已更新，但 CREDENTIALS.md 索引更新失败：${indexWarning}` } : { indexUpdated: true }),
+    }, null, 2) + '\n');
     return;
   }
 
