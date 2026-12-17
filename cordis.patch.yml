@@ -128,6 +128,8 @@
               searchTimeoutMs: 60000
           - id: fact-ledger
             name: '@local/dsh-yeliang-sousou-v2/liangshen/fact-ledger.mjs'
+          - id: yeliang-live-persona
+            name: '@local/dsh-yeliang-sousou-v2/lib/persona-rules.js'
           - id: yeliang-project-browser
             name: '@local/dsh-yeliang-sousou-v2/lib/index.js'
           - id: tool-cordis

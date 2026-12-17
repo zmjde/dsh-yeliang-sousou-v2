@@ -10,7 +10,7 @@
 
 ## 每条消息使用最新规则
 
-V2 根预设 `cordis.patch.yml` 的 persona prefix 不再是静态人设快照，而是 `{{yeliang_persona}}` 模板。`lib/index.js` 注册名为 `yeliang_persona` 的 scoped prompt 变量，在每次提示词组装（即每条消息/每次模型步）时直接读取 `assets/project/presets/generic/PERSONA.md` 并返回内容。
+V2 根预设 `cordis.patch.yml` 的 persona prefix 不再是静态人设快照，而是 `{{yeliang_persona}}` 模板。`lib/persona-rules.js` 注册名为 `yeliang_persona` 的 scoped prompt 变量，在每次提示词组装（即每条消息/每次模型步）时直接读取 `assets/project/presets/generic/PERSONA.md` 并返回内容。
 
 - 新会话所有消息使用最新同步的 `PERSONA.md`；
 - 恢复或重新挂载的旧会话新消息同样按最新 `PERSONA.md` 运行；
@@ -38,8 +38,8 @@ V2 根预设 `cordis.patch.yml` 的 persona prefix 不再是静态人设快照�
 ## 验证
 
 - 对 V2 快照逐文件校验字节数、SHA-256 与上游 `968a3ef...` 的 Git 跟踪文件一致（11 个文件）；
-- `lib/index.js` 语法检查通过；模拟 `tools` 与 `systemPrompt` 上下文验证 `yeliang_persona` 变量每次调用都读取最新 `PERSONA.md`；
-- 预设 `cordis.patch.yml` 的 prefix 为 `{{yeliang_persona}}`，由 `lib/index.js` 提供该变量；
+- `lib/index.js` 语法检查通过；`node --check` 校验全部模块；模拟 `systemPrompt` 上下文验证 `yeliang_persona` 变量每次调用都读取最新 `PERSONA.md`；
+- 预设 `cordis.patch.yml` 的 prefix 为 `{{yeliang_persona}}`，由独立挂载的 `yeliang-live-persona`（`lib/persona-rules.js`）提供该变量；
 - 项目浏览工具对白名单外路径、`../LOCAL.md`、Windows 绝对路径均拒绝。
 
 ## 许可与归属

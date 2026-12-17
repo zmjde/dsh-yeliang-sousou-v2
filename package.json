@@ -8,7 +8,8 @@
     ".": "./lib/index.js",
     "./package.json": "./package.json",
     "./lib/index.js": "./lib/index.js",
-    "./liangshen/*": "./liangshen/*"
+    "./liangshen/*": "./liangshen/*",
+    "./lib/persona-rules.js": "./lib/persona-rules.js"
   },
   "files": [
     "cordis.patch.yml",
