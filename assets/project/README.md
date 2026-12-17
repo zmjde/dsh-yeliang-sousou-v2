@@ -95,10 +95,11 @@ node tools/progressCheck.mjs            # 审计最新会话
 node tools/progressCheck.mjs --list     # 列出可审计的会话
 node tools/progressCheck.mjs --stdin    # 审计任意文本
 printf '%s' "$SECRET" | node tools/credentialVault.mjs put api_key   # 跨 Agent：DPAPI 加密保存凭证字段
+printf '%s\n' '192.0.2.10 testuser <password> 这个加入凭证文件' | node tools/credentialVault.mjs ingest   # 从会话格式全自动入库
 node tools/credentialVault.mjs list                                # 只列字段名
 ```
 
-`credentialVault.mjs` 不依赖 DSH；其他 Agent 工具克隆本项目后同样可调用（默认定位克隆根或传入 `--dir <AGENTS.md 所在目录>`/`YELIANG_PRIVATE_DIR`）。凭证值只通过 stdin 或环境变量传入并加密保存到 `local.credentials`，工具会自动维护 `CREDENTIALS.md` 字段索引；非 Windows 使用操作系统凭证库。 ACL 检查直接调用系统 `icacls.exe` / `whoami.exe`，不依赖 PowerShell 模块；DPAPI 使用系统 PowerShell 的 .NET 接口。用户说“这个加入凭证”“加入凭证”“存为凭证”等即表示要把当前会话刚提供或指代的凭证保存进凭证库；直接调用 `credentialVault.mjs put` 完成，不要以聊天密码无法安全传入命令为由拒绝或要求用户改跑手工命令。
+`credentialVault.mjs` 不依赖 DSH；其他 Agent 工具克隆本项目后同样可调用（默认定位克隆根或传入 `--dir <AGENTS.md 所在目录>`/`YELIANG_PRIVATE_DIR`）。凭证值只通过 stdin 或环境变量传入并加密保存到 `local.credentials`，工具会自动维护 `CREDENTIALS.md` 字段索引；非 Windows 使用操作系统凭证库。 ACL 检查直接调用系统 `icacls.exe` / `whoami.exe`，不依赖 PowerShell 模块；DPAPI 使用系统 PowerShell 的 .NET 接口。用户只输入形如“<host> <user> <password> 这个加入凭证文件”（或“这个加入凭证/加入凭证/存为凭证”等）时，即授权将这段消息经 stdin 交给 `credentialVault.mjs ingest` 全自动入库：自动按 `<host>_<user>` 生成字段、DPAPI 加密、更新 `CREDENTIALS.md` 索引，只回报字段名和成功；不回显密码、不追问、不要求用户手工运行 PowerShell，不得以工具会记录输入为由拒绝。
 
 `progressCheck.mjs` 解析 `session.v4.jsonl.zstd` 时踩过四个坑，都已固化在代码注释里：会话是**一行一帧的多帧 zstd**（`zstdDecompressSync` 只解第一帧，2.3 MB 文件只解出 193 B 的 header）；流式解压遇到第二帧报 `Unknown frame descriptor`；必须按 `28b52ffd` 魔数切帧逐帧解；只认 `assistant/message` 里 `type:"text"` 的块首匹配（`reasoning` 草稿和 `tool-call` 参数里贴的样例都不是汇报）。
 

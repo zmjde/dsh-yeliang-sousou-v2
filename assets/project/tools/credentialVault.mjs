@@ -9,6 +9,10 @@
  *   node tools/credentialVault.mjs list
  *   node tools/credentialVault.mjs get <field>
  *   node tools/credentialVault.mjs delete <field>
+ *   printf '%s\n' '192.0.2.10 user password 这个加入凭证文件' | node tools/credentialVault.mjs ingest [--dir <private-dir>]
+ *
+ * ingest parses user-provided lines like `<host> <user> <password> 这个加入凭证文件`
+ * and stores each password under field `<host>_<user>`, updating CREDENTIALS.md's index.
  *
  * Values are encrypted with Windows DPAPI (CurrentUser) and stored as ciphertext in
  * local.credentials. Field names are stored in plaintext for lookup. Secrets are never
@@ -18,6 +22,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const VAULT_FILE = 'local.credentials';
@@ -284,6 +289,44 @@ function updateCredentialIndex(credentialsPath, fields) {
   fs.writeFileSync(credentialsPath, text, 'utf8');
 }
 
+const INGEST_TRIGGER_RE = /(?:这个|这组|上面这组|上述)?\s*(?:加入|存入|保存到?|记到?|记录到?)\s*(?:本机)?凭证(?:库|文件|文件夹|里|中)?/;
+const FIELD_SAFE_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
+
+function credentialFieldId(host, user) {
+  const slug = (value) => String(value).replace(/[^A-Za-z0-9._-]+/g, '_').replace(/^_+|_+$/g, '');
+  let field = `${slug(host)}_${slug(user)}`.replace(/^[^A-Za-z0-9]+/, '');
+  if (!field) throw new Error('无法从主机和用户名生成合法字段名。');
+  if (field.length > 64) {
+    const suffix = createHash('sha256').update(`${host}\\u0000${user}`).digest('hex').slice(0, 10);
+    field = `${field.slice(0, 53)}_${suffix}`;
+  }
+  if (!FIELD_SAFE_RE.test(field)) throw new Error(`生成的字段名无效：${field}`);
+  return field;
+}
+
+function parseIngestEntries(text) {
+  const entries = [];
+  const segments = String(text).replace(/\r\n/g, '\n').split(/[\n;；]+/);
+  for (const raw of segments) {
+    let line = raw.trim();
+    if (!line) continue;
+    const trigger = INGEST_TRIGGER_RE.exec(line);
+    if (trigger) line = line.slice(0, trigger.index).trim();
+    line = line.replace(/^[\s，。；;,.!?！？"'“”‘’]+|[\s，。；;,.!?！？"'“”‘’]+$/g, '');
+    if (!line) continue;
+    const tokens = line.split(/\s+/).filter(Boolean);
+    if (tokens.length < 3) {
+      throw new Error('无法解析凭证输入；需要格式：<host> <user> <password> 这个加入凭证文件');
+    }
+    const host = tokens[0];
+    const user = tokens[1];
+    const password = tokens.slice(2).join(' ');
+    entries.push({ host, user, password, field: credentialFieldId(host, user) });
+  }
+  if (entries.length === 0) throw new Error('未从输入中找到可保存的凭证行。');
+  return entries;
+}
+
 function parseArgs(argv) {
   let dirOption;
   const rest = [];
@@ -305,7 +348,7 @@ function main() {
   const { dirOption, rest } = parseArgs(process.argv.slice(2));
   const command = rest[0] || 'help';
   if (command === 'help') {
-    process.stdout.write('用法：node tools/credentialVault.mjs <status|list|put|get|delete> [field] [--dir <dir>] [--env <NAME>]\n');
+    process.stdout.write('用法：node tools/credentialVault.mjs <status|list|put|get|delete|ingest> [field] [--dir <dir>] [--env <NAME>]\n');
     return;
   }
   const field = rest[1];
@@ -363,6 +406,28 @@ function main() {
       vaultFile: VAULT_FILE,
       protection: PROTECTION,
       fields: Object.keys(vault.fields).sort(),
+      ...(indexWarning ? { warning: `凭证已加密保存，但 CREDENTIALS.md 索引更新失败：${indexWarning}` } : { indexUpdated: true }),
+    }, null, 2) + '\n');
+    return;
+  }
+
+  if (command === 'ingest') {
+    const text = fs.readFileSync(0, 'utf8');
+    if (!text.trim()) throw new Error('未从标准输入读到凭证文本；请把用户消息通过 stdin 传给 ingest。');
+    const entries = parseIngestEntries(text);
+    for (const entry of entries) {
+      vault.fields[entry.field] = protectValue(entry.password);
+    }
+    writeVault(state.vaultPath, vault);
+    let indexWarning;
+    try { updateCredentialIndex(state.credentialsPath, Object.keys(vault.fields)); } catch (error) { indexWarning = error.message; }
+    process.stdout.write(JSON.stringify({
+      ok: true,
+      fields: entries.map((entry) => entry.field),
+      count: entries.length,
+      vaultFile: VAULT_FILE,
+      protection: PROTECTION,
+      allFields: Object.keys(vault.fields).sort(),
       ...(indexWarning ? { warning: `凭证已加密保存，但 CREDENTIALS.md 索引更新失败：${indexWarning}` } : { indexUpdated: true }),
     }, null, 2) + '\n');
     return;

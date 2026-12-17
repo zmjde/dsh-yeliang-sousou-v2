@@ -1,3 +1,10 @@
+## 2026-12-17（聊天格式全自动入库）
+
+- `tools/credentialVault.mjs` 新增 `ingest`：接受形如 `<host> <user> <password> 这个加入凭证文件` 的会话消息（可多行或分号分隔多个三元组），剥离触发短语后解析三元组，按 `<host>_<user>` 生成字段名，DPAPI CurrentUser 加密写入 `local.credentials` 并自动更新 `CREDENTIALS.md` 字段索引；只输出字段名/状态，不回显密码。
+- 规则更新（AGENTS.md、PERSONA.md、LOCAL-FILES.md、四个 adapter、README）：用户只输入该格式或“这个加入凭证/加入凭证/存为凭证/记到凭证”等，即视为明确授权并要求全自动执行 `ingest`；不得以工具命令/参数会被记录或密码不能传入命令为由拒绝，也不要求用户手工运行 PowerShell。
+- 同步 V2 公开快照与已安装插件。
+- 验证：在 `PSModulePath` 指向不存在目录的非 DSH 临时目录，对合成三元组及多行/分号输入执行 `ingest` → 退出码 0；字段按 `<host>_<user>` 生成；`CREDENTIALS.md` 索引只含字段名、不含测试明文；密文文件不含明文；`get` 正确还原；`delete` 清空索引并删除 `local.credentials`。未写入任何真实凭证。
+
 ## 2026-12-17（会话“加入凭证”语义与字段索引自动维护）
 
 - 规则明确：用户说“这个加入凭证”“加入凭证”“存为凭证”“记到凭证”等，即授权把当前会话刚提供或指代的凭证保存到受保护凭证库；直接通过 `tools/credentialVault.mjs put <field>` 的 stdin/环境变量输入完成，不把值放进命令行参数、不回显、不要求用户改去手工运行 PowerShell，仅在指代或字段名有歧义时问最小问题。

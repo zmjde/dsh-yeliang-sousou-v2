@@ -1,7 +1,7 @@
 {
   "format": 1,
   "sourceRepository": "zmjde/yeliang-sousou",
-  "sourceCommit": "3e15a35d072a2712bb71a1605ce64dcd538debc5",
+  "sourceCommit": "437f1b14af6e97d02507d7f3e0a3ce81d0aebd17",
   "files": [
     {
       "path": ".gitignore",
@@ -10,13 +10,13 @@
     },
     {
       "path": "AGENTS.md",
-      "bytes": 4436,
-      "sha256": "e84b848a4f2a430a756039b69d1d84c9d54c6d9e62f619921a0f0d189f1b14bf"
+      "bytes": 4821,
+      "sha256": "1b902281313658b733ccdc8f719474404b6ad6e2fdbf76634bd72d64d5b279f5"
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 78419,
-      "sha256": "52a1f4a04a25f04f726b0927bf69b37dc736ebc4a94d4b993fa06b3a8cb0d489"
+      "bytes": 79661,
+      "sha256": "a632f4b7b52f3c0aa6745fbf125a7f03e55b59f2eb991d3d61a053d27f24f00d"
     },
     {
       "path": "LICENSE",
@@ -25,28 +25,28 @@
     },
     {
       "path": "README.md",
-      "bytes": 16996,
-      "sha256": "213e4fe577cf1a1e1b4610f48737f600ced9f7b1c01cccb41040255bed2a5f63"
+      "bytes": 17322,
+      "sha256": "968a04d2a3093c001e5180ddae36efbf1bf3e0c7127524d90dc6aec4e55db42c"
     },
     {
       "path": "adapters/claude-code.md",
-      "bytes": 3827,
-      "sha256": "aa83bd51d5cb6e408440b63dd258d2c7ee9297f37b8540f783ebbce4f254f2a7"
+      "bytes": 3942,
+      "sha256": "1d8c73792f6df1b9b48eb78726c6b8abe4516716a8af1c82b0694716f4d3f07a"
     },
     {
       "path": "adapters/codex.md",
-      "bytes": 3347,
-      "sha256": "ff76e69c533ccbd7ad5125a2123fb2c6991c6c9276958ebd99ec4cc4082a992d"
+      "bytes": 3462,
+      "sha256": "d1aaa766b2a3984e9f936d53b821918a5dafae23bcb7af54b3518d65231bdbe5"
     },
     {
       "path": "adapters/cursor.md",
-      "bytes": 3520,
-      "sha256": "ee4516c8b98b4d1c0727112349577a32e0256de0489f58dbd38624207d9c8083"
+      "bytes": 3635,
+      "sha256": "c61db5bee73a6912c7a80534db5395aca2c4a2d4dcc49670d55b76ab11fca0c2"
     },
     {
       "path": "adapters/dsh.md",
-      "bytes": 4564,
-      "sha256": "00286235207a23dbff5c6eb92919badf87e88842f0628dce6e0b3b6240ef6aa0"
+      "bytes": 4679,
+      "sha256": "ac7a029c65dd7f637458ecb05358a72b7af88d526ad3df91e4629152e5b53b4c"
     },
     {
       "path": "plugins/dsh-clock-guard/README.md",
@@ -70,8 +70,8 @@
     },
     {
       "path": "presets/dsh/cordis.patch.yml",
-      "bytes": 43367,
-      "sha256": "f16e2c7a506152eeb2ac879150f52aee4f3f069db92bb778ed1a43140f47057e"
+      "bytes": 43620,
+      "sha256": "bed26b768a1ec7b95d8ec4597a91c68be2f5887adba12c376b59fa1a9904890d"
     },
     {
       "path": "presets/dsh/liangshen/NOTICE",
@@ -155,13 +155,13 @@
     },
     {
       "path": "presets/generic/LOCAL-FILES.md",
-      "bytes": 8454,
-      "sha256": "d24451f303c6408b7fe62b6883ed7a87f28fb39b0cf7548e25fb6acd066ce445"
+      "bytes": 8602,
+      "sha256": "28f2be67288192643b64227d0473bfd156b5449a6501afb187001ba8697529a5"
     },
     {
       "path": "presets/generic/PERSONA.md",
-      "bytes": 32767,
-      "sha256": "997de433938f1817df56abf970882ea3ae10986c52219343f72df054f1d117c8"
+      "bytes": 33020,
+      "sha256": "c4aff275330c16316308810fbb61719ef21dd872444055eac63484180debafa9"
     },
     {
       "path": "presets/generic/REVERSE-ENGINEERING.md",
@@ -180,8 +180,8 @@
     },
     {
       "path": "tools/credentialVault.mjs",
-      "bytes": 16281,
-      "sha256": "4164403dc201ad1b7d2ee3e648f548942ded435cf5b72543677c5e5763d4de06"
+      "bytes": 19436,
+      "sha256": "8516db65134480f75e76b740ec5d2e64b3a4f1d3c73f05805e77643c88e878db"
     },
     {
       "path": "tools/loadPersona.mjs",
