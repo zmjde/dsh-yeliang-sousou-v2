@@ -19,15 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Third-party notices for presets/dsh/:
-
-This directory adapts code from the DeepSeek Harness built-in Minimal,
-Standard and PTC presets (MIT License, Copyright DeepSeek) and from
-@linxin666/dsh-liangshen (Apache License 2.0). The original copyright and
-license notices are retained in presets/dsh/liangshen/NOTICE.
-
-The agent-instructions reference hint follows the experimental conclusions of
-https://github.com/xiaobright/dsh-anchored-standard (MIT).

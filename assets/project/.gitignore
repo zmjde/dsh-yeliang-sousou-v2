@@ -40,9 +40,7 @@ temp/
 *.bak
 *.bak-*
 *~
-# 凭证库（仅内网可达，绝不同步上传）
-# 真实位置在 %DSH_CONFIG%\credentials\，本仓库不含该目录。
-# 此规则是第二道防线：即使有人误把凭证放进仓库目录，也不会被提交。
+# 本地机密数据必须放在仓库外的安全存储；本规则仅防止常见误提交。
 credentials/
 credentials.json
 devices.json
