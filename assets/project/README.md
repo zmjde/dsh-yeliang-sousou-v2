@@ -8,7 +8,7 @@
 
 人设正文在 [`presets/generic/PERSONA.md`](./presets/generic/PERSONA.md)，纯文本，无格式依赖，任何能吃 system prompt 的 agent 都能直接加载。
 
-跨 Agent 的本机文件协议在 [`presets/generic/LOCAL-FILES.md`](./presets/generic/LOCAL-FILES.md)：`CREDENTIALS.md`、`RULES.md`、`HANDOFF.md`、`SESSION-MEMORY.md` 四类文件默认放在当前生效的 `AGENTS.md` 同目录（若显式配置 `<PRIVATE_ROOT>` 则以其为准）；每轮开始若缺失则自动创建空模板，不弹确认、不覆盖已有内容。`LOCAL.md` 是可选的本机定位/部署索引，不要求自动创建。公开仓库只保留职责、空模板和接入协议，不保存真实私密内容。任务中获得新凭证后，在确认 `CREDENTIALS.md` 属于本机私密目录、未被 Git 跟踪、已排除公开备份/打包且权限受限时自动填入本次字段（不回显凭证值）；无法确认保护或写入能力时，要求用户直接把凭证填入该文件。当天会话按日期和任务标识追加到 `SESSION-MEMORY.md`；每个新日首次工作时按 `LOCAL-FILES.md` 处理所有早于当天的待交接条目：幂等更新到 `HANDOFF.md`，成功后标记已交接但保留原文，失败或冲突时保持待交接。`.gitignore` 仅防普通误提交，不是安全边界；目录无法确定/无权访问时如实报告，不得扫描或猜路径。
+跨 Agent 的本机文件协议在 [`presets/generic/LOCAL-FILES.md`](./presets/generic/LOCAL-FILES.md)：`CREDENTIALS.md`、`RULES.md`、`HANDOFF.md`、`SESSION-MEMORY.md` 四类文件默认放在当前生效的 `AGENTS.md` 同目录（若显式配置 `<PRIVATE_ROOT>` 则以其为准）；每轮开始若缺失则自动创建空模板，不弹确认、不覆盖已有内容。`LOCAL.md` 是可选的本机定位/部署索引，不要求自动创建。公开仓库只保留职责、空模板和接入协议，不保存真实私密内容。任务中获得新凭证后，禁止用普通文件工具保存明文；Windows 使用跨 Agent 工具通用的 [`tools/credentialVault.mjs`](./tools/credentialVault.mjs)（DPAPI CurrentUser 加密，密文存私密目录的 `local.credentials`；`CREDENTIALS.md` 只存字段索引/说明），其他系统使用操作系统凭证库；条件不满足或工具不可用时要求用户通过安全工具/系统凭证库填写，不回显凭证值。该脚本不依赖 DSH，其他 Agent 工具克隆本项目后可用 `--dir <AGENTS.md 所在目录>` 或 `YELIANG_PRIVATE_DIR` 指定私密目录。当天会话按日期和任务标识追加到 `SESSION-MEMORY.md`；每个新日首次工作时按 `LOCAL-FILES.md` 处理所有早于当天的待交接条目：幂等更新到 `HANDOFF.md`，成功后标记已交接但保留原文，失败或冲突时保持待交接。`.gitignore` 仅防普通误提交，不是安全边界；目录无法确定/无权访问时如实报告，不得扫描或猜路径。
 
 ## 三条核心主张
 
@@ -70,12 +70,13 @@ presets/
     liangshen/                  # 七条铁律的运行时实现（上游包副本，见 NOTICE）
 adapters/
   *.md                          # 各 agent 的接入说明
-tools/                          # 把规矩变成可执行检查的两个脚本
+tools/                          # 把规矩变成可执行检查的脚本
   loadPersona.mjs               # 打印人设指纹与索引；--check 校验人设与 preset prefix 是否漂移
   progressCheck.mjs             # 审计会话里的进度汇报，跳号/超时/零汇报即退出码 1
+  credentialVault.mjs           # 跨 Agent 的 Windows DPAPI 凭证库：status/put/get/list/delete
 ```
 
-`tools/` 下两个文件是指向 `%DSH_CONFIG%\persona\` 的**硬链接**（Windows `New-Item -ItemType HardLink`），同一份内容两个路径，改任一处即同步，不会漂移。
+`loadPersona.mjs` 与 `progressCheck.mjs` 可硬链接到 `%DSH_CONFIG%\persona\`（Windows `New-Item -ItemType HardLink`），同一份内容两个路径，改任一处即同步，不会漂移；`credentialVault.mjs` 跨 Agent 通用，部署时也可放入 persona 目录。
 
 `LOCAL.md` 是可选的本机部署说明（本机路径、凭证库位置、推送通道），默认与当前生效的 `AGENTS.md` 同目录且不入库；四个专用文件也默认位于该目录并在缺失时自动创建空模板，均被 `.gitignore` 排除。文档里的 `%DSH_CONFIG%`、`%DSH_INSTALL%`、`%DSH_BACKUP%`、`%USERPROFILE%` 是目录占位符，映射同样写在 `LOCAL.md`。
 
@@ -93,7 +94,11 @@ node tools/loadPersona.mjs --check      # 人设一致性
 node tools/progressCheck.mjs            # 审计最新会话
 node tools/progressCheck.mjs --list     # 列出可审计的会话
 node tools/progressCheck.mjs --stdin    # 审计任意文本
+printf '%s' "$SECRET" | node tools/credentialVault.mjs put api_key   # 跨 Agent：DPAPI 加密保存凭证字段
+node tools/credentialVault.mjs list                                # 只列字段名
 ```
+
+`credentialVault.mjs` 不依赖 DSH；其他 Agent 工具克隆本项目后同样可调用（默认定位克隆根或传入 `--dir <AGENTS.md 所在目录>`/`YELIANG_PRIVATE_DIR`）。凭证值只通过 stdin 或环境变量传入并加密保存到 `local.credentials`；非 Windows 使用操作系统凭证库。
 
 `progressCheck.mjs` 解析 `session.v4.jsonl.zstd` 时踩过四个坑，都已固化在代码注释里：会话是**一行一帧的多帧 zstd**（`zstdDecompressSync` 只解第一帧，2.3 MB 文件只解出 193 B 的 header）；流式解压遇到第二帧报 `Unknown frame descriptor`；必须按 `28b52ffd` 魔数切帧逐帧解；只认 `assistant/message` 里 `type:"text"` 的块首匹配（`reasoning` 草稿和 `tool-call` 参数里贴的样例都不是汇报）。
 

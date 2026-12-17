@@ -1,3 +1,10 @@
+## 2026-12-17（凭证受保护存储与跨 Agent 凭证库）
+
+- 新增 `tools/credentialVault.mjs`：跨 Agent 工具通用的 Windows DPAPI（CurrentUser）加密凭证库；密文保存在私密目录的 `local.credentials`，支持 `status/list/put/get/delete`；凭证只从 stdin 或环境变量读取，不出现在命令行参数。
+- 工具会拒绝在 ACL 过宽（存在当前用户/SYSTEM/Administrators 之外的主体）或 Git 仓库内未被忽略/已被跟踪的私密目录写入；不依赖 DSH 或 `loadPersona`。通过 `--dir` 或 `YELIANG_PRIVATE_DIR` 可为其他 Agent 工具指定 AGENTS.md 所在目录。
+- 规则更新：`CREDENTIALS.md` 只保存字段索引/用法，禁止用普通文件工具写入凭证明文；凭证值走 DPAPI 加密库或操作系统凭证库。AGENTS.md、PERSONA.md、LOCAL-FILES.md 及 Claude Code/Codex/Cursor/DSH adapter 同步更新。
+- 验证：使用合成测试值完成 `put → get → list → delete` 往返，密文文件中不含测试明文；测试字段删除后 `local.credentials` 自动清理；在非 DSH 临时目录仅凭 `AGENTS.md` + `CREDENTIALS.md` + 工具脚本完成同一流程；对 ACL 过宽的目录验证拒绝写入（退出码 1）；未写入任何真实凭证。
+
 ## 2026-12-17（本机四文件自动创建与凭证填入）
 
 - 默认本机私密目录改为当前生效的 `AGENTS.md` 所在目录；显式 `<PRIVATE_ROOT>` 仍优先。`CREDENTIALS.md`、`RULES.md`、`HANDOFF.md`、`SESSION-MEMORY.md` 缺失时直接自动创建空模板，不弹确认、不覆盖已有内容；`LOCAL.md` 改为可选。

@@ -9,7 +9,7 @@ Claude Code 从项目根目录的 `CLAUDE.md`（或用户级 `~/.claude/CLAUDE.m
 ```markdown
 每轮开始先确定私密目录（默认与当前生效的 AGENTS.md 同目录，或本机显式配置的 `<PRIVATE_ROOT>`）；若缺少 CREDENTIALS.md、RULES.md、HANDOFF.md、SESSION-MEMORY.md，直接自动创建空模板，不弹确认、不覆盖已有内容。
 随后读取 RULES.md 与 HANDOFF.md，先处理 HANDOFF 标出的待交接项，再读当天 SESSION-MEMORY.md 中所有未结束及当前相关条目（不覆盖同日其他会话）。
-只有任务确需凭证或任务中获得需要保存的新凭证时，才读写 CREDENTIALS.md；获得凭证后，在确认私密且未被跟踪/公开备份/打包的前提下自动填入，否则要求用户直接填入，不回显凭证值。不得扫描其他目录或猜路径；不可访问时报告。按仓库 presets/generic/LOCAL-FILES.md 执行。
+只有任务确需凭证或任务中获得需要保存的新凭证时才处理 CREDENTIALS.md；禁止用普通文件工具写入明文，使用受保护凭证库或跨 Agent 通用的 tools/credentialVault.mjs（Windows DPAPI 加密到 local.credentials；用 --dir 指定 AGENTS.md 所在目录也可）；条件不满足或工具不可用时要求用户通过安全工具/系统凭证库填写，不回显凭证值。不得扫描其他目录或猜路径；不可访问时报告。按仓库 presets/generic/LOCAL-FILES.md 执行。
 ```
 
 自定义位置的真实路径只填在本机 `~/.claude/CLAUDE.md`，不要写入项目级 `CLAUDE.md` 或公开仓库。模板须由 Claude Code 实际加载才生效；仅安装仓库 adapter 不会自动读取私密文件。

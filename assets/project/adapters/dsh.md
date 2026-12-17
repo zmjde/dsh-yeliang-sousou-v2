@@ -4,7 +4,7 @@
 
 ## 跨 Agent 私密文件接入（默认自动创建）
 
-DSH 的 preset prefix 是会话创建时的快照，不能代替每轮读取本机文件。默认本机私密目录就是当前生效的 `AGENTS.md` 所在目录；如果本机显式配置了 `<PRIVATE_ROOT>`，以该配置为准。启动规则（放在 DSH 实际注入的本机 `AGENTS.md` 或等价用户级规则中）必须要求：每轮开始时若私密目录缺少 `CREDENTIALS.md`、`RULES.md`、`HANDOFF.md`、`SESSION-MEMORY.md`，直接自动创建空模板，不弹确认、不覆盖已有内容；随后读取 `RULES.md` 与 `HANDOFF.md`，检查待交接日期条目，再读当天 `SESSION-MEMORY.md`。仅在任务需凭证或获得需要保存的新凭证时读写 `CREDENTIALS.md`：确认可私密写入时自动填入，否则要求用户直接把凭证填入该文件，不回显凭证值。`LOCAL.md` 是可选部署说明。目录或权限无法确认时如实报告，不搜索磁盘。
+DSH 的 preset prefix 是会话创建时的快照，不能代替每轮读取本机文件。默认本机私密目录就是当前生效的 `AGENTS.md` 所在目录；如果本机显式配置了 `<PRIVATE_ROOT>`，以该配置为准。启动规则（放在 DSH 实际注入的本机 `AGENTS.md` 或等价用户级规则中）必须要求：每轮开始时若私密目录缺少 `CREDENTIALS.md`、`RULES.md`、`HANDOFF.md`、`SESSION-MEMORY.md`，直接自动创建空模板，不弹确认、不覆盖已有内容；随后读取 `RULES.md` 与 `HANDOFF.md`，检查待交接日期条目，再读当天 `SESSION-MEMORY.md`。仅在任务需凭证或获得需要保存的新凭证时处理 `CREDENTIALS.md`：禁止用普通文件工具写入明文，使用受保护凭证库或 `tools/credentialVault.mjs`（跨 Agent 通用，DPAPI 加密到 `local.credentials`；可用 `--dir` 指定 `AGENTS.md` 所在目录）；条件不满足或工具不可用时要求用户通过安全工具/系统凭证库填写，不回显凭证值。`LOCAL.md` 是可选部署说明。目录或权限无法确认时如实报告，不搜索磁盘。
 
 公开 preset、adapter 与仓库文件不得写入私密目录真实绝对路径或凭证值；真实路径只出现在运行该 Agent 的本机配置中。本机 `AGENTS.md` 若要自定义位置，只在本机设置中填写 `<PRIVATE_ROOT>`，不要把替换后的路径复制到项目规则或提交。占位模板与日切流程见仓库 [`presets/generic/LOCAL-FILES.md`](../presets/generic/LOCAL-FILES.md)。本机规则必须在 DSH 实际运行时验证确已注入；安装 bundle 或查看本 adapter 不会自动加载私密文件。
 
