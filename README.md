@@ -5,7 +5,7 @@
 - DSH 插件包：`@local/dsh-yeliang-sousou-v2`
 - 预设显示名：`野良搜搜V2`
 - 预设 ID：`yeliang-sousou-v2`
-- 来源快照：`zmjde/yeliang-sousou` 的 `main` 分支，当前为 `f235be40d2a71423bf1c2e3bb1e68d4a788c1137`（见 `assets/manifest.json`）
+- 来源快照：`zmjde/yeliang-sousou` 的 `main` 分支，当前为 `27c671abc5188c379ab6f0771b9c44a01efb6a68`（见 `assets/manifest.json`）
 - 安装方式：DSH profile 依赖链接或 `plugin_manager` 安装本地包目录
 
 ## 每条消息使用最新规则
@@ -35,7 +35,7 @@ Agent 调度/续聊规范通过 `yeliang_project_read` 按需读取 `presets/gen
 
 插件包声明 `dsh.bundle.patch: ./cordis.patch.yml`。预设内的 `fact-ledger` 与项目浏览工具均通过 `@local/dsh-yeliang-sousou-v2/...` 包内子路径加载；`liangshen/` 为 V2 保留的 DSH 运行方式模块。当前环境的 DSH 不接受工具输出 schema 中的 `minimum`/`maximum`/`minLength` 等额外约束关键词，因此 schema 只保留受支持的类型、属性、required、additionalProperties 与 items 字段。
 
-上游最新规则已改为跨 Agent 通用文本，不再包含平台专属脚本、适配器或凭证库；V2 不以公开快照形式打包这些内容。凭证值按当前运行宿主提供的安全凭证存储处理。
+上游最新规则已改为跨 Agent 通用文本，新增计划门禁、上下文分层、停止证明与幂等边界，不包含平台专属脚本、适配器或凭证库；V2 不以公开快照形式打包这些内容。凭证值按当前运行宿主提供的安全凭证存储处理。
 
 ## 验证
 
