@@ -6,7 +6,7 @@
 
 - `AGENTS.md`：仓库协作与安全规则入口。
 - `presets/generic/PERSONA.md`：通用人设与执行规则。
-- `presets/generic/ENGINEERING-PRINCIPLES.md`、`WORKFLOWS.md`、`WRITING-RULES.md`、`LLM-WIKI.md`、`REVERSE-ENGINEERING.md`、`LOCAL-FILES.md`：按任务需要读取的专业规则。
+- `presets/generic/ENGINEERING-PRINCIPLES.md`、`WORKFLOWS.md`、`AGENT-DISPATCH.md`、`WRITING-RULES.md`、`LLM-WIKI.md`、`REVERSE-ENGINEERING.md`、`LOCAL-FILES.md`：按任务需要读取的专业规则。
 
 ## 使用方式
 

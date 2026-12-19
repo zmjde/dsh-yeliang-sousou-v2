@@ -5,7 +5,7 @@
 - DSH 插件包：`@local/dsh-yeliang-sousou-v2`
 - 预设显示名：`野良搜搜V2`
 - 预设 ID：`yeliang-sousou-v2`
-- 来源快照：`zmjde/yeliang-sousou` 的 `main` 分支，当前为 `968a3efebaf83bd3cec811ffee26a7ede4e07f4f`（见 `assets/manifest.json`）
+- 来源快照：`zmjde/yeliang-sousou` 的 `main` 分支，当前为 `f235be40d2a71423bf1c2e3bb1e68d4a788c1137`（见 `assets/manifest.json`）
 - 安装方式：DSH profile 依赖链接或 `plugin_manager` 安装本地包目录
 
 ## 每条消息使用最新规则
@@ -19,7 +19,9 @@ V2 根预设 `cordis.patch.yml` 的 persona prefix 不再是静态人设快照�
 
 ## 项目资料只读浏览
 
-`assets/project/` 是来源仓库 Git 跟踪公开文本文件的完整快照，`assets/manifest.json` 保存来源 commit、相对路径、字节数和 SHA-256 哈希。当前快照共 11 个公开文件：`AGENTS.md`、`README.md`、`LICENSE`、`.gitignore` 与 `presets/generic/` 下的 7 个通用规则/知识文档。
+`assets/project/` 是来源仓库 Git 跟踪公开文本文件的完整快照，`assets/manifest.json` 保存来源 commit、相对路径、字节数和 SHA-256 哈希。当前快照共 12 个公开文件：`AGENTS.md`、`README.md`、`LICENSE`、`.gitignore` 与 `presets/generic/` 下的 8 个通用规则/知识文档。
+
+Agent 调度/续聊规范通过 `yeliang_project_read` 按需读取 `presets/generic/AGENT-DISPATCH.md`，其工具与会话处理以当轮运行时实际可用能力为准；该通用规范不覆盖 `liangshen/` 独立协调器的路由与执行规则。
 
 提供三个工具：
 
@@ -27,7 +29,7 @@ V2 根预设 `cordis.patch.yml` 的 persona prefix 不再是静态人设快照�
 - `yeliang_project_search`：只在打包文件中搜索文本；
 - `yeliang_project_read`：按清单中的仓库相对路径分段读取。
 
-工具只使用 bundle 自带的 manifest 与白名单路径，不接受宿主绝对路径或目录遍历。不包含 `LOCAL.md`、`CREDENTIALS.md`、`RULES.md`、`HANDOFF.md`、`SESSION-MEMORY.md`、凭证、Git 忽略文件、备份或 profile 运行配置。
+工具只使用 bundle 自带的 manifest 与白名单路径，不接受宿主绝对路径或目录遍历。不包含 `LOCAL.md`、`CREDENTIALS.md`、`RULES.md`、`HANDOFF.md`、`SESSION-MEMORY.md`、凭证、被 Git 忽略/未跟踪的数据文件、备份或 profile 运行配置；作为来源仓库公开跟踪文件，`.gitignore` 本身包含在快照中。
 
 ## DSH 运行方式
 
@@ -37,7 +39,7 @@ V2 根预设 `cordis.patch.yml` 的 persona prefix 不再是静态人设快照�
 
 ## 验证
 
-- 对 V2 快照逐文件校验字节数、SHA-256 与上游 `968a3ef...` 的 Git 跟踪文件一致（11 个文件）；
+- 对 V2 快照逐文件校验字节数、SHA-256 与上游 `f235be4...` 的 Git 跟踪文件一致（12 个文件）；
 - `lib/index.js` 语法检查通过；`node --check` 校验全部模块；模拟 `systemPrompt` 上下文验证 `yeliang_persona` 变量每次调用都读取最新 `PERSONA.md`；
 - 预设 `cordis.patch.yml` 的 prefix 为 `{{yeliang_persona}}`，由独立挂载的 `yeliang-live-persona`（`lib/persona-rules.js`）提供该变量；
 - 项目浏览工具对白名单外路径、`../LOCAL.md`、Windows 绝对路径均拒绝。

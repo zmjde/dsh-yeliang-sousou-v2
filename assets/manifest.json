@@ -1,7 +1,7 @@
 {
   "format": 1,
   "sourceRepository": "zmjde/yeliang-sousou",
-  "sourceCommit": "968a3efebaf83bd3cec811ffee26a7ede4e07f4f",
+  "sourceCommit": "f235be40d2a71423bf1c2e3bb1e68d4a788c1137",
   "files": [
     {
       "path": ".gitignore",
@@ -20,8 +20,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 1999,
-      "sha256": "2a9f184d15214db8d8c008527f0c8e9ead6dc3a223817822f34a4a9d0f4fc9a6"
+      "bytes": 2021,
+      "sha256": "a77d76aced1d910b6d49896035ec6170507b2ced423591bdecfffb6f1199c2cd"
+    },
+    {
+      "path": "presets/generic/AGENT-DISPATCH.md",
+      "bytes": 13418,
+      "sha256": "1e3bcfb1162990b16b02e3586a3a8fe4716d1891efc12820ce7bba42d2ef14a1"
     },
     {
       "path": "presets/generic/ENGINEERING-PRINCIPLES.md",
@@ -50,8 +55,8 @@
     },
     {
       "path": "presets/generic/WORKFLOWS.md",
-      "bytes": 11007,
-      "sha256": "b9f970cb11c00efaf858d236fabc7701dc5c01fe36a27649386beac0ed0a85d1"
+      "bytes": 11371,
+      "sha256": "33adfd3bef34e819c993f6386fe16744d237d2aa4e0e5fb10d7be5bf21a90e4c"
     },
     {
       "path": "presets/generic/WRITING-RULES.md",
