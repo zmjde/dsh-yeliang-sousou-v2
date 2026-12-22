@@ -1,7 +1,7 @@
 {
   "format": 1,
   "sourceRepository": "zmjde/yeliang-sousou",
-  "sourceCommit": "27c671abc5188c379ab6f0771b9c44a01efb6a68",
+  "sourceCommit": "f03a14fbef9cd78afab60153b3ad6d3cfa0e303b",
   "files": [
     {
       "path": ".gitignore",
@@ -10,8 +10,8 @@
     },
     {
       "path": "AGENTS.md",
-      "bytes": 3068,
-      "sha256": "d08a8a20518b5d91dac52a1ae859bca4fbaa048a9cebdc1473883ac648e1b85d"
+      "bytes": 3425,
+      "sha256": "b01146e8a02af58007b5c9a0526c6ae1136f6c9986862bd343c621922b46dc7b"
     },
     {
       "path": "LICENSE",
@@ -20,8 +20,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 2021,
-      "sha256": "a77d76aced1d910b6d49896035ec6170507b2ced423591bdecfffb6f1199c2cd"
+      "bytes": 2463,
+      "sha256": "16c4e032a4595933a87f4d43093f68b12db9868fd6dca78541d9bb70a8edc85d"
     },
     {
       "path": "presets/generic/AGENT-DISPATCH.md",
@@ -40,13 +40,13 @@
     },
     {
       "path": "presets/generic/LOCAL-FILES.md",
-      "bytes": 2578,
-      "sha256": "77340d5fe77f870a2d77c68390f5d4fda2afc0132e83b64c80e9aed33c97ae15"
+      "bytes": 3148,
+      "sha256": "656d700d1feeb16d22b61cf1a40742c8a5c408074f13719489869d1d7fe0b7a2"
     },
     {
       "path": "presets/generic/PERSONA.md",
-      "bytes": 32534,
-      "sha256": "3a8f530d95bea0d983c1a55d8e3add7c11c7cf675f80cc48c7cdeb4372a50d3b"
+      "bytes": 33044,
+      "sha256": "d44338adcfbf0217c974510e4ce0a2badc3d3a1fa7996e08fd704f74321b6efb"
     },
     {
       "path": "presets/generic/REVERSE-ENGINEERING.md",
@@ -62,6 +62,11 @@
       "path": "presets/generic/WRITING-RULES.md",
       "bytes": 4860,
       "sha256": "51ed76ea181a46981cd42c097a38c3c07ca5ca92694f5f6f7ce04c6fb078afdf"
+    },
+    {
+      "path": "skills/ilinks-bookmarks/SKILL.md",
+      "bytes": 3042,
+      "sha256": "9526b7f52b767967d90f76b35c25f788077b7ff761863721509300b4bce1f3ee"
     }
   ]
 }
