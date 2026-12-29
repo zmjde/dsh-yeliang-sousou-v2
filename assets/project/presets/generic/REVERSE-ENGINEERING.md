@@ -60,8 +60,6 @@
 
 ## CROSS-RE：跨平台逆向分析范围
 
-按需加载。本节是任务范围索引，不保证下列工具存在或适用于当前样本。
-
 1. Android APK/DEX/ART 反编译、Smali 修改、JNI（`JNI_OnLoad`、`RegisterNatives`）及 `.so` 分析。
 2. V8 字节码、小程序 `.wxapkg` 解包、AST JavaScript 反混淆。
 3. OLLVM 控制流平坦化还原、字符串解密、自定义 VMP 字节码解析。

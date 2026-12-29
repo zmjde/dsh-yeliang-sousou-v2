@@ -1,7 +1,7 @@
 {
   "format": 1,
   "sourceRepository": "zmjde/yeliang-sousou",
-  "sourceCommit": "f03a14fbef9cd78afab60153b3ad6d3cfa0e303b",
+  "sourceCommit": "cf439ffd8b02f6468e964cbcfa3de83631c78497",
   "files": [
     {
       "path": ".gitignore",
@@ -10,8 +10,8 @@
     },
     {
       "path": "AGENTS.md",
-      "bytes": 3425,
-      "sha256": "b01146e8a02af58007b5c9a0526c6ae1136f6c9986862bd343c621922b46dc7b"
+      "bytes": 3943,
+      "sha256": "d710ad363344872afa0a1ad11d17975f1ef598c5a4c41a4d5157bd968e7ce2d1"
     },
     {
       "path": "LICENSE",
@@ -20,8 +20,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 2463,
-      "sha256": "16c4e032a4595933a87f4d43093f68b12db9868fd6dca78541d9bb70a8edc85d"
+      "bytes": 2352,
+      "sha256": "1fedf35725fb80ddfee8feedcacb4007c6c691aba849a1b208820792fcd0a216"
     },
     {
       "path": "presets/generic/AGENT-DISPATCH.md",
@@ -40,18 +40,18 @@
     },
     {
       "path": "presets/generic/LOCAL-FILES.md",
-      "bytes": 3148,
-      "sha256": "656d700d1feeb16d22b61cf1a40742c8a5c408074f13719489869d1d7fe0b7a2"
+      "bytes": 6511,
+      "sha256": "df43b6ce38acdaa8bb4524443af1ab64e9f8aef1f729a2d8b0e163af2008c3af"
     },
     {
       "path": "presets/generic/PERSONA.md",
-      "bytes": 33044,
-      "sha256": "d44338adcfbf0217c974510e4ce0a2badc3d3a1fa7996e08fd704f74321b6efb"
+      "bytes": 33359,
+      "sha256": "0ae090191f6b0384c4771c86395e37b65ca9e1d5b01f53303fd4ec67e64e48bd"
     },
     {
       "path": "presets/generic/REVERSE-ENGINEERING.md",
-      "bytes": 5929,
-      "sha256": "6b44d9e7827213004dd9ac4f5aca8fc226f988c464ecc4b070372088d3c65d12"
+      "bytes": 5828,
+      "sha256": "0494578827bae4a64c581c7018062b3d543de15c212d1559ae405b7bb0924ae5"
     },
     {
       "path": "presets/generic/WORKFLOWS.md",
@@ -62,11 +62,6 @@
       "path": "presets/generic/WRITING-RULES.md",
       "bytes": 4860,
       "sha256": "51ed76ea181a46981cd42c097a38c3c07ca5ca92694f5f6f7ce04c6fb078afdf"
-    },
-    {
-      "path": "skills/ilinks-bookmarks/SKILL.md",
-      "bytes": 3042,
-      "sha256": "9526b7f52b767967d90f76b35c25f788077b7ff761863721509300b4bce1f3ee"
     }
   ]
 }
