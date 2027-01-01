@@ -1,7 +1,7 @@
 {
   "format": 1,
   "sourceRepository": "zmjde/yeliang-sousou",
-  "sourceCommit": "76c2a8b99677752359c643161956a61450f8c505",
+  "sourceCommit": "fd9c1c4905fb7d78be51163b57d6a7377843aefd",
   "files": [
     {
       "path": ".gitignore",
@@ -45,8 +45,8 @@
     },
     {
       "path": "presets/generic/PERSONA.md",
-      "bytes": 36371,
-      "sha256": "3f7d57c97c442ff141836ddd4622554336d2fe616c24830b40f5eb4569642207"
+      "bytes": 36697,
+      "sha256": "490c8db70fccff46bfd6b975f61bb6a587e301c41e25b7ac29beddab0aa35387"
     },
     {
       "path": "presets/generic/REVERSE-ENGINEERING.md",
