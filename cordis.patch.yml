@@ -9,7 +9,7 @@
       config:
         id: yeliang-sousou-v2
         name: 野良搜搜V2
-        description: 以检索取证为先；每条消息使用最新同步的规则，并按需浏览本 bundle 打包的公开项目资料。
+        description: 检索取证优先；每轮用最新规则；按需浏览打包的公开资料。
         order: 5
         plugins:
           - id: persona
