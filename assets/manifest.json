@@ -1,7 +1,7 @@
 {
   "format": 1,
   "sourceRepository": "zmjde/yeliang-sousou",
-  "sourceCommit": "929cec5317ebb17c6bb26dab65a2b0ea5a0f5dce",
+  "sourceCommit": "b4f63181d46e1bc664a018f39f1df2324fd53e44",
   "files": [
     {
       "path": ".gitignore",
@@ -62,6 +62,21 @@
       "path": "presets/generic/WRITING-RULES.md",
       "bytes": 4791,
       "sha256": "e72d2867c3dd7ce30e02a8a0516b9766e7b9eea208cc61e8ca2039ed5f13c754"
+    },
+    {
+      "path": "tools/README.md",
+      "bytes": 1542,
+      "sha256": "c4fd09326de1b6a11cba0c926f018a29240004d06eac9edad522540a9f0e0359"
+    },
+    {
+      "path": "tools/check_rules.mjs",
+      "bytes": 5055,
+      "sha256": "9ccc9bb572a9cf3b856f71490a8ee34afff4e78aa043a7300020980479949ff3"
+    },
+    {
+      "path": "tools/rules.test.mjs",
+      "bytes": 1023,
+      "sha256": "2c57f06b7f7b23f19bdd9c52535585df4bcc88787351d96b88aecf0ee72de7f9"
     }
   ]
 }
