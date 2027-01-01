@@ -5,7 +5,7 @@
 - DSH 插件包：`@local/dsh-yeliang-sousou-v2`
 - 预设显示名：`野良搜搜V2`
 - 预设 ID：`yeliang-sousou-v2`
-- 来源快照：`zmjde/yeliang-sousou` 的 `main` 分支，当前为 `fd9c1c4905fb7d78be51163b57d6a7377843aefd`（见 `assets/manifest.json`）
+- 来源快照：`zmjde/yeliang-sousou` 的 `main` 分支，当前为 `929cec5317ebb17c6bb26dab65a2b0ea5a0f5dce`（见 `assets/manifest.json`）
 - 安装方式：DSH profile 依赖链接或 `plugin_manager` 安装本地包目录
 
 ## 每条消息使用最新规则
@@ -39,7 +39,7 @@ Agent 调度/续聊规范通过 `yeliang_project_read` 按需读取 `presets/gen
 
 ## 验证
 
-- 对 V2 快照逐文件校验字节数、SHA-256 与上游 `fd9c1c4...` 的 Git 跟踪文件一致（12 个文件）；
+- 对 V2 快照逐文件校验字节数、SHA-256 与上游 `929cec5...` 的 Git 跟踪文件一致（12 个文件）；
 - `lib/index.js` 语法检查通过；`node --check` 校验全部模块；模拟 `systemPrompt` 上下文验证 `yeliang_persona` 变量每次调用都读取最新 `PERSONA.md`；
 - 预设 `cordis.patch.yml` 的 prefix 为 `{{yeliang_persona}}`，由独立挂载的 `yeliang-live-persona`（`lib/persona-rules.js`）提供该变量；
 - 项目浏览工具对白名单外路径、`../LOCAL.md`、Windows 绝对路径均拒绝。
