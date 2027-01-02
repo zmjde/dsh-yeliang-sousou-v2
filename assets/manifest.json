@@ -1,7 +1,7 @@
 {
   "format": 1,
   "sourceRepository": "zmjde/yeliang-sousou",
-  "sourceCommit": "b4f63181d46e1bc664a018f39f1df2324fd53e44",
+  "sourceCommit": "6f134684f1a9e97534cc66212c73753f8bd50eb7",
   "files": [
     {
       "path": ".gitignore",
@@ -10,8 +10,8 @@
     },
     {
       "path": "AGENTS.md",
-      "bytes": 3943,
-      "sha256": "d710ad363344872afa0a1ad11d17975f1ef598c5a4c41a4d5157bd968e7ce2d1"
+      "bytes": 3884,
+      "sha256": "537da6dc1dce4b7cfc251e68fed03a1162ed826c4e026b8fd70171f692caee45"
     },
     {
       "path": "LICENSE",
@@ -40,13 +40,13 @@
     },
     {
       "path": "presets/generic/LOCAL-FILES.md",
-      "bytes": 6511,
-      "sha256": "df43b6ce38acdaa8bb4524443af1ab64e9f8aef1f729a2d8b0e163af2008c3af"
+      "bytes": 6715,
+      "sha256": "2bea9ed6e39d83ce3de476de65fa1882bdd1ac7531e7e7654b4aeb7217c098fb"
     },
     {
       "path": "presets/generic/PERSONA.md",
-      "bytes": 37074,
-      "sha256": "26ad1bf1c28eef69553e367a9363a16adfbc493df70e1a5e8ebdaa1f266a7b72"
+      "bytes": 37303,
+      "sha256": "450acc21d4e199f32f340b4edf1c524baa95040bba1f7b851f51d1e40b831039"
     },
     {
       "path": "presets/generic/REVERSE-ENGINEERING.md",
